@@ -100,6 +100,47 @@ let currentLanguage=localStorage.getItem('portfolio-language')||'en';
 languageButton.addEventListener('click',()=>{currentLanguage=currentLanguage==='en'?'id':'en';applyLanguage(currentLanguage);});
 if(currentLanguage==='id')applyLanguage('id');
 
+
+Object.assign(translations.id,{
+ '#experience .timeline-item:nth-child(1) h3':['PLTS Cilegon — Kunjungan & Observasi Lapangan'],
+ '#experience .timeline-item:nth-child(1) .org':['Institut Teknologi PLN · Cilegon, Indonesia'],
+ '#projects .project-type':['DESAIN BANGUNAN · NOV 2025 — MEI 2026','OBSERVASI LAPANGAN · MAR — MEI 2026','DUKUNGAN PROYEK · SEP 2024 — JAN 2025','PENGGAMBARAN TEKNIS · OKT 2023','KEWASITAN OLAHRAGA · 11 MAR 2023'],
+ '#credentials .credential-list article:nth-child(1) h3':['Supervisor K3 Konstruksi — Pengawas Keselamatan Konstruksi'],
+ '#credentials .credential-list article:nth-child(1) p':['BNSP · LSP Katiga Konstruksi Indonesia / LPJK · Jenjang Kompetensi 5 · 2025'],
+ '#credentials .credential-list article:nth-child(2) h3':['Drafter Arsitektur — Kelas II'],
+ '#credentials .credential-list article:nth-child(2) p':['Lembaga Pengembangan Jasa Konstruksi (LPJK) · 2021 · Masa berlaku sertifikat berakhir Juni 2024'],
+ '#credentials .credential-list article:nth-child(3) h3':['Microsoft Office Specialist — Excel 2019 Associate'],
+ '#credentials .credential-list article:nth-child(3) p':['Microsoft · 26 Juli 2025'],
+ '#credentials .credential-list article:nth-child(4) p':['Language Development Center, Institut Teknologi PLN · Skor Konversi 560 · CEFR B2 · 19 Desember 2024'],
+ '#credentials .credential-list article:nth-child(5) h3':['Wasit & Hakim — Wasit Hakim Daerah'],
+ '#credentials .credential-list article:nth-child(5) p':['Pengurus Provinsi PERTINA DKI Jakarta · November 2022 · Lulus'],
+ '#credentials .credential-list article:nth-child(6) h3':['Dasar Rigging dan Keselamatan Pengangkatan Crane dengan Simulasi AutoCAD dan Inventor'],
+ '#credentials .credential-list article:nth-child(6) p':['Global Courses · 9–10 November 2024'],
+ '#credentials .credential-list article:nth-child(7) h3':['Essential Skills — Disrupsi & Transformasi Digital'],
+ '#credentials .credential-list article:nth-child(7) p':['GNIK bekerja sama dengan Kementerian Ketenagakerjaan RI · 9 Februari 2026 · Nilai 100'],
+ '#credentials .credential-list article:nth-child(8) h3':['Essential Skills — Efikasi Diri'],
+ '#credentials .credential-list article:nth-child(8) p':['GNIK · 12 Februari 2026 · Nilai 100'],
+ '#credentials .credential-list article:nth-child(9) h3':['Keterampilan Digital: Pemasaran Digital'],
+ '#credentials .credential-list article:nth-child(9) p':['Accenture · FutureLearn · 5 November 2024 · Nilai 92%'],
+ '#credentials .credential-list article:nth-child(10) h3':['Penerima Beasiswa Prestasi PLN — Angkatan 2022'],
+ '#credentials .credential-list article:nth-child(10) p':['Institut Teknologi PLN / PT PLN (Persero) · Tahun Akademik 2024/2025'],
+ '#credentials .credential-list article:nth-child(11) h3':['Latihan Keterampilan Manajemen Mahasiswa — Pra-Tingkat Dasar (LKMM Pra-TD)'],
+ '#credentials .credential-list article:nth-child(11) p':['Himpunan Mahasiswa Teknik Sipil, Institut Teknologi PLN · 4–7 Februari 2021 · Lulus'],
+ '#credentials .credential-list article:nth-child(12) h3':['Webinar Series Teknik Sipil Sesi 100 — Konstruksi Baja Ringan PEB Lite'],
+ '#credentials .credential-list article:nth-child(12) p':['Sipilpedia Academy · 22 November 2024 · 3 jam pembelajaran'],
+ '#credentials .credential-list article:nth-child(13) h3':['Webinar Series Teknik Sipil Sesi 101 — Implementasi Sistem Pracetak pada Bangunan Gedung'],
+ '#credentials .credential-list article:nth-child(13) p':['Sipilpedia Academy · 29 November 2024 · 3 jam pembelajaran'],
+ '.contact-details a:nth-child(1) span':['TELEPON / WHATSAPP'],
+ '.contact-details a:nth-child(2) span':['EMAIL'],
+ '.contact-details a:nth-child(3) span':['LINKEDIN'],
+ '.contact-details div span':['LOKASI'],
+ '.contact-details div':['LOKASI<br>Padang, Sumatera Barat, Indonesia'],
+ '.gallery-item:nth-child(1)':['Lihat foto inspeksi kantor'],
+ '.gallery-item:nth-child(2)':['Lihat foto tim PLTS Cilegon'],
+ '.gallery-item:nth-child(3)':['Lihat foto fasilitas industri'],
+ '.gallery-item:nth-child(4)':['Lihat foto tim magang']
+});
+
 const originalLanguageContent=new Map();
 Object.keys(translations.id).forEach(selector=>{
  if(selector==='.skill-pills span:nth-child(1)')return;
