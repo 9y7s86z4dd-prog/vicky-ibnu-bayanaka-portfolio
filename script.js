@@ -247,14 +247,15 @@ Object.assign(zhText,{".credential-list article:nth-child(1) .credential-type":[
 Object.assign(jaText,{".credential-list article:nth-child(1) .credential-type":["専門資格"],".credential-list article:nth-child(2) .credential-type":["専門資格"],".credential-list article:nth-child(3) .credential-type":["認定"],".credential-list article:nth-child(4) .credential-type":["語学"],".credential-list article:nth-child(5) .credential-type":["スポーツ審判"],".credential-list article:nth-child(6) .credential-type":["技術研修"],".credential-list article:nth-child(7) .credential-type":["講座"],".credential-list article:nth-child(8) .credential-type":["講座"],".credential-list article:nth-child(9) .credential-type":["講座"],".credential-list article:nth-child(10) .credential-type":["実績"],".credential-list article:nth-child(11) .credential-type":["研修"],".credential-list article:nth-child(12) .credential-type":["ウェビナー"],".credential-list article:nth-child(13) .credential-type":["ウェビナー"]});
 // Keep a pristine copy of every English text node so switching works both ways.
 const originalContent=new Map();
-Object.keys(idText).forEach(selector=>{
+const translationSelectors=[...new Set([...Object.keys(idText),...Object.keys(zhText),...Object.keys(jaText)])];
+translationSelectors.forEach(selector=>{
  const nodes=Array.from(document.querySelectorAll(selector));
  originalContent.set(selector,nodes.map(node=>node.innerHTML));
 });
 function setLanguage(language){
  const maps={en:null,id:idText,zh:zhText,ja:jaText};
  const map=maps[language]||null;
- Object.keys(idText).forEach(selector=>{
+ translationSelectors.forEach(selector=>{
   const nodes=document.querySelectorAll(selector);
   nodes.forEach((node,index)=>{
    const translated=map&&map[selector];
