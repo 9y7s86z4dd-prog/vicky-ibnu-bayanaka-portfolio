@@ -34,3 +34,6 @@ html[data-theme="dark"] .button.light{background:#e7edf5;color:#142c43}
 html[data-theme="dark"] footer .brand{color:#e7edf5}
 html[data-theme="dark"] .lightbox{background:#050a10f2}
 @media(max-width:680px){.theme-toggle{margin-left:0}.language-toggle{margin-right:10px}}
+
+html[data-theme="dark"] .menu-toggle{color:#e7edf5}
+@media(max-width:680px){html[data-theme="dark"] .nav{background:#111b28;border-color:#344457}}
