@@ -135,11 +135,7 @@ Object.assign(translations.id,{
  '.contact-details a:nth-child(3) span':['LINKEDIN'],
  '.contact-details div span':['LOKASI'],
  '.contact-details div':['LOKASI<br>Padang, Sumatera Barat, Indonesia'],
- '.gallery-item:nth-child(1)':['Lihat foto inspeksi kantor'],
- '.gallery-item:nth-child(2)':['Lihat foto tim PLTS Cilegon'],
- '.gallery-item:nth-child(3)':['Lihat foto fasilitas industri'],
- '.gallery-item:nth-child(4)':['Lihat foto tim magang']
-});
+ });
 
 const originalLanguageContent=new Map();
 Object.keys(translations.id).forEach(selector=>{
