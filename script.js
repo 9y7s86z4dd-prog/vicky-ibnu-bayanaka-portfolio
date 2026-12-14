@@ -132,6 +132,32 @@ const idText = {
  'footer>a:last-child':['Kembali ke atas ↑']
 };
 
+
+Object.assign(idText,{
+ '.timeline-date':['MAR 2026 — MEI 2026','NOV 2025 — MEI 2026','SEP 2024 — JAN 2025','OKT 2023 · 2 MINGGU','11 MAR 2023'],
+ '.skill-group:nth-child(1) .skill-pills span':['AutoCAD','SketchUp','SAP2000','Tekla Structures','Enscape'],
+ '.skill-group:nth-child(2) .skill-pills span':['Microsoft Excel','Microsoft Word','Microsoft PowerPoint','Canva'],
+ '.project-card:nth-child(1) .project-tags span':['AutoCAD','SketchUp','DED'],
+ '.project-card:nth-child(2) .project-tags span':['K3','Observasi Lapangan'],
+ '.project-card:nth-child(3) .project-tags span':['RAB','Kurva-S','Pelaporan'],
+ '.project-card:nth-child(4) .project-tags span':['AutoCAD','Gambar Teknis','Infrastruktur Bandara'],
+ '.project-card:nth-child(5) .project-tags span':['Wasit','Hakim','Kewasitan Acara'],
+ '.hero-visual img':['Ilustrasi inspeksi teknis saat renovasi gedung perkantoran'],
+ '.project-card:nth-child(1) img':['Renovasi gedung perkantoran yang sedang berlangsung'],
+ '.project-card:nth-child(2) img':['Observasi teknis lapangan di area terbuka'],
+ '.project-card:nth-child(3) img':['Rapat koordinasi proyek'],
+ '.project-card:nth-child(4) img':['Penggambaran jalur kabel AutoCAD untuk proyek ILS bandara'],
+ '.gallery-item:nth-child(1) img':['Inspeksi interior gedung'],
+ '.gallery-item:nth-child(2) img':['Kunjungan tim ke PLTGU Cilegon'],
+ '.gallery-item:nth-child(3) img':['Observasi fasilitas industri'],
+ '.gallery-item:nth-child(4) img':['Foto tim magang'],
+ '.gallery-item':['Lihat dokumentasi foto'],
+ '.lightbox-close':['Tutup gambar'],
+ '.lightbox img':['Dokumentasi proyek yang diperbesar']
+});
+const originalTitle=document.title;
+const originalDescription=document.querySelector('meta[name="description"]').content;
+
 // Keep a pristine copy of every English text node so switching works both ways.
 const originalContent=new Map();
 Object.keys(idText).forEach(selector=>{
@@ -153,6 +179,8 @@ function setLanguage(language){
   });
  });
  document.documentElement.lang=language;
+ document.title=isId?'Vicky Ibnu Bayanaka, S.T. | Teknik Sipil':originalTitle;
+ document.querySelector('meta[name="description"]').content=isId?'Portofolio profesional Vicky Ibnu Bayanaka, lulusan Teknik Sipil dengan pengalaman desain bangunan, administrasi proyek, observasi lapangan, dan keselamatan konstruksi.':originalDescription;
  const toggle=document.getElementById('language-toggle');
  toggle.textContent=isId?'ID / EN':'EN / ID';
  toggle.setAttribute('aria-label',isId?'Switch to English':'Ganti ke Bahasa Indonesia');
