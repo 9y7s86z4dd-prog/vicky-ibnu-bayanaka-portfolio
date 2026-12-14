@@ -99,3 +99,27 @@ const languageButton=document.getElementById('language-toggle');
 let currentLanguage=localStorage.getItem('portfolio-language')||'en';
 languageButton.addEventListener('click',()=>{currentLanguage=currentLanguage==='en'?'id':'en';applyLanguage(currentLanguage);});
 if(currentLanguage==='id')applyLanguage('id');
+
+const originalLanguageContent=new Map();
+Object.keys(translations.id).forEach(selector=>{
+ if(selector==='.skill-pills span:nth-child(1)')return;
+ originalLanguageContent.set(selector,Array.from(document.querySelectorAll(selector)).map(node=>node.innerHTML));
+});
+function applyLanguage(lang){
+ const isIndonesian=lang==='id';
+ if(isIndonesian){
+  Object.entries(translations.id).forEach(([selector,values])=>{
+   if(selector==='.skill-pills span:nth-child(1)')return;
+   const nodes=document.querySelectorAll(selector);
+   nodes.forEach((node,i)=>{const value=values[Math.min(i,values.length-1)];if(value!==undefined)node.innerHTML=value;});
+  });
+ }else{
+  originalLanguageContent.forEach((values,selector)=>{
+   document.querySelectorAll(selector).forEach((node,i)=>{if(values[i]!==undefined)node.innerHTML=values[i];});
+  });
+ }
+ document.documentElement.lang=lang;
+ document.getElementById('language-toggle').textContent=lang==='id'?'ID / EN':'EN / ID';
+ document.getElementById('language-toggle').setAttribute('aria-label',lang==='id'?'Switch to English':'Ganti ke Bahasa Indonesia');
+ localStorage.setItem('portfolio-language',lang);
+}
