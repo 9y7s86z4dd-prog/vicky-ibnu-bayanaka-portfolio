@@ -22,6 +22,7 @@ const idText = {
  '.hero-actions .primary':['Jelajahi proyek <span>↗</span>'],
  '.hero-actions .text-link':['Hubungi saya <span>→</span>'],
  '.hero-meta span':['📍 Padang, Sumatera Barat','Terbuka untuk peluang profesional'],
+ '.education-card:nth-child(2) small':['Desain Pemodelan & Informasi Bangunan'],
  '.visual-caption span:last-child':['Koordinasi lapangan<br><small>Bangunan & infrastruktur</small>'],
  '.floating-note span:last-child':['Desain · Dukungan Proyek<br>Keselamatan · Pekerjaan Lapangan'],
  '.intro-strip p':['Menggabungkan gambar teknis, dokumentasi proyek, dan pembelajaran lapangan untuk mendukung solusi infrastruktur yang aplikatif.'],
@@ -30,7 +31,7 @@ const idText = {
  '#about h2':['Rekayasa dengan<br><span>perspektif praktis.</span>'],
  '.about-copy .large-copy':['Saya lulusan Teknik Sipil Institut Teknologi PLN dengan pengalaman menggambar AutoCAD untuk infrastruktur jalur kabel bandara, desain renovasi gedung, dokumentasi konstruksi, administrasi proyek, dan observasi lapangan.'],
  '.about-copy p:nth-child(2)':['Pengalaman saya mencakup penyusunan DED dan gambar teknis, visualisasi bangunan, pengukuran lapangan, perhitungan volume pekerjaan, dukungan estimasi biaya dan jadwal, serta pengamatan praktik keselamatan konstruksi. Saya juga memiliki kompetensi keselamatan konstruksi dan minat pada pengembangan infrastruktur serta proyek energi terbarukan.'],
- '.about-tags span':['Desain Bangunan','Administrasi Proyek','K3 Konstruksi','Observasi Lapangan'],
+ '.about-tags span':['Desain Bangunan','Administrasi Proyek','Keselamatan Konstruksi','Observasi Lapangan'],
  '#experience .eyebrow':['02 — PENGALAMAN'],
  '#experience h2':['Tempat saya<br><span>belajar melalui praktik.</span>'],
  '#experience .timeline-item:nth-child(1) h3':['PLTS Cilegon — Kunjungan & Observasi Lapangan'],
@@ -92,7 +93,7 @@ const idText = {
  '.credential-list article:nth-child(3) p':['Microsoft · 26 Juli 2025'],
  '.credential-list article:nth-child(4) p':['Language Development Center, Institut Teknologi PLN · Skor Konversi 560 · CEFR B2 · 19 Desember 2024'],
  '.credential-list article:nth-child(4) .credential-type':['Bahasa'],
- '.credential-list article:nth-child(5) h3':['Wasit & Hakim — Wasit Hakim Daerah'],
+ '.credential-list article:nth-child(5) h3':['Wasit dan Hakim Tinju Tingkat Daerah'],
  '.credential-list article:nth-child(5) p':['Pengurus Provinsi PERTINA DKI Jakarta · November 2022 · Lulus'],
  '.credential-list article:nth-child(5) .credential-type':['Kewasitan olahraga'],
  '.credential-list article:nth-child(6) h3':['Dasar Rigging dan Keselamatan Pengangkatan Crane dengan Simulasi AutoCAD dan Inventor'],
@@ -142,18 +143,26 @@ Object.assign(idText,{
  '.project-card:nth-child(3) .project-tags span':['RAB','Kurva-S','Pelaporan'],
  '.project-card:nth-child(4) .project-tags span':['AutoCAD','Gambar Teknis','Infrastruktur Bandara'],
  '.project-card:nth-child(5) .project-tags span':['Wasit','Hakim','Kewasitan Acara'],
- '.hero-visual img':['Ilustrasi inspeksi teknis saat renovasi gedung perkantoran'],
- '.project-card:nth-child(1) img':['Renovasi gedung perkantoran yang sedang berlangsung'],
- '.project-card:nth-child(2) img':['Observasi teknis lapangan di area terbuka'],
- '.project-card:nth-child(3) img':['Rapat koordinasi proyek'],
- '.project-card:nth-child(4) img':['Penggambaran jalur kabel AutoCAD untuk proyek ILS bandara'],
- '.gallery-item:nth-child(1) img':['Inspeksi interior gedung'],
- '.gallery-item:nth-child(2) img':['Kunjungan tim ke PLTGU Cilegon'],
- '.gallery-item:nth-child(3) img':['Observasi fasilitas industri'],
- '.gallery-item:nth-child(4) img':['Foto tim magang'],
- '.gallery-item':['Lihat dokumentasi foto'],
- '.lightbox-close':['Tutup gambar'],
- '.lightbox img':['Dokumentasi proyek yang diperbesar']
+});
+// Translate image alt text and accessible labels without replacing image contents.
+const idAttributes = {
+ '.hero-visual img': {alt:['Ilustrasi inspeksi teknis saat renovasi gedung perkantoran']},
+ '.project-card:nth-child(1) img': {alt:['Renovasi gedung perkantoran yang sedang berlangsung']},
+ '.project-card:nth-child(2) img': {alt:['Observasi teknis lapangan di area terbuka']},
+ '.project-card:nth-child(3) img': {alt:['Rapat koordinasi proyek']},
+ '.project-card:nth-child(4) img': {alt:['Penggambaran jalur kabel AutoCAD untuk proyek ILS bandara']},
+ '.gallery-item:nth-child(1) img': {alt:['Inspeksi interior gedung']},
+ '.gallery-item:nth-child(2) img': {alt:['Kunjungan tim ke PLTGU Cilegon']},
+ '.gallery-item:nth-child(3) img': {alt:['Observasi fasilitas industri']},
+ '.gallery-item:nth-child(4) img': {alt:['Foto tim magang']},
+ '.gallery-item': {'aria-label':['Lihat foto inspeksi gedung','Lihat foto tim PLTS Cilegon','Lihat foto fasilitas industri','Lihat foto tim magang']},
+ '.lightbox-close': {'aria-label':['Tutup gambar']},
+ '#lightbox img': {alt:['Dokumentasi proyek yang diperbesar']}
+};
+const originalAttributes = new Map();
+Object.entries(idAttributes).forEach(([selector, attributes]) => {
+ const nodes=Array.from(document.querySelectorAll(selector));
+ originalAttributes.set(selector,nodes.map(node=>Object.fromEntries(Object.keys(attributes).map(attr=>[attr,node.getAttribute(attr)]))));
 });
 const originalTitle=document.title;
 const originalDescription=document.querySelector('meta[name="description"]').content;
@@ -176,6 +185,21 @@ function setLanguage(language){
     const originals=originalContent.get(selector)||[];
     if(originals[index]!==undefined)node.innerHTML=originals[index];
    }
+  });
+ });
+ Object.entries(idAttributes).forEach(([selector, attributes]) => {
+  const nodes=document.querySelectorAll(selector);
+  nodes.forEach((node,index) => {
+   Object.entries(attributes).forEach(([attribute,values]) => {
+    if(isId) {
+     const value=values[Math.min(index,values.length-1)];
+     if(value!==undefined) node.setAttribute(attribute,value);
+    } else {
+     const original=originalAttributes.get(selector)?.[index]?.[attribute];
+     if(original===null || original===undefined) node.removeAttribute(attribute);
+     else node.setAttribute(attribute,original);
+    }
+   });
   });
  });
  document.documentElement.lang=language;
