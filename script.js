@@ -241,6 +241,8 @@ Object.assign(jaText,{
 });
 
 
+Object.assign(zhText,{".education-card:nth-child(2) small":["建筑建模与信息设计"],".visual-caption span:last-child":["现场协调<br><small>建筑与基础设施</small>"],".floating-note span:last-child":["设计 · 项目支持<br>安全 · 现场工作"],"#experience .timeline-item:nth-child(1) .org":["PLN理工学院 · 印度尼西亚芝勒贡"],"#experience .timeline-item:nth-child(3) .org":["PT PLN（Persero）西苏门答腊配电控制执行单位（UP2D）"],"#experience .timeline-item:nth-child(4) .org":["苏加诺-哈达国际机场"],"#education .education-card:nth-child(1) small":["工程学学士（S.T.）· 2025年8月毕业"],"#education .education-card:nth-child(2) small":["建筑建模与信息设计"],"footer p":["© 2026 Vicky Ibnu Bayanaka. 用心打造。"]});
+Object.assign(jaText,{".education-card:nth-child(2) small":["建築モデリング・情報設計"],".visual-caption span:last-child":["現場調整<br><small>建築・インフラ</small>"],".floating-note span:last-child":["設計 · プロジェクト支援<br>安全 · 現場作業"],"#experience .timeline-item:nth-child(1) .org":["Institut Teknologi PLN · インドネシア・チレゴン"],"#experience .timeline-item:nth-child(3) .org":["PT PLN（Persero）西スマトラ配電制御部門（UP2D）"],"#experience .timeline-item:nth-child(4) .org":["スカルノ・ハッタ国際空港"],"#education .education-card:nth-child(1) small":["工学士（S.T.）· 2025年8月卒業"],"#education .education-card:nth-child(2) small":["建築モデリング・情報設計"],"footer p":["© 2026 Vicky Ibnu Bayanaka. 想いを込めて制作。"]});
 // Keep a pristine copy of every English text node so switching works both ways.
 const originalContent=new Map();
 Object.keys(idText).forEach(selector=>{
@@ -284,13 +286,13 @@ setLanguage(selectedLanguage);
 
 // Light / dark theme preference
 const themeToggle=document.getElementById('theme-toggle');
-const themeIcon=themeToggle.querySelector('span');
+const themeIcon=themeToggle?.querySelector('span');
 function setTheme(theme){
  const isDark=theme==='dark';
  document.documentElement.dataset.theme=theme;
- themeIcon.textContent=isDark?'☀':'☾';
- themeToggle.setAttribute('aria-label',isDark?'Switch to light mode':'Switch to dark mode');
- themeToggle.title=isDark?'Switch to light mode':'Switch to dark mode';
+ if(themeIcon)themeIcon.textContent=isDark?'☀':'☾';
+ if(themeToggle)themeToggle.setAttribute('aria-label',isDark?'Switch to light mode':'Switch to dark mode');
+ if(themeToggle)themeToggle.title=isDark?'Switch to light mode':'Switch to dark mode';
  const themeColor=document.querySelector('meta[name="theme-color"]');
  if(themeColor)themeColor.content=isDark?'#111b28':'#f7f9fc';
  try{localStorage.setItem('portfolio-theme',theme);}catch(error){}
@@ -298,4 +300,4 @@ function setTheme(theme){
 let selectedTheme='light';
 try{selectedTheme=localStorage.getItem('portfolio-theme')||'light';}catch(error){}
 setTheme(selectedTheme);
-themeToggle.addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
+if(themeToggle)themeToggle.addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
