@@ -41,7 +41,7 @@ const idText = {
  '#experience .timeline-item:nth-child(2) li':['Menyusun Detailed Engineering Design (DED) dan gambar kerja teknis menggunakan AutoCAD dan SketchUp untuk proyek renovasi kantor.','Mendukung visualisasi teknis dan perencanaan sirkulasi ruang yang efisien di fasilitas perusahaan.','Berkoordinasi dengan Tim Manajemen Aset terkait pemeliharaan gedung dan pengembangan infrastruktur.'],
  '#experience .timeline-item:nth-child(3) h3':['Magang Umum'],
  '#experience .timeline-item:nth-child(3) .org':['PT PLN (Persero) UP2D Sumatera Barat'],
- '#experience .timeline-item:nth-child(3) li':['Melakukan pengukuran lapangan, perhitungan volume pekerjaan (data pendukung), dan pemantauan renovasi.','Menyusun dan meninjau Rencana Anggaran Biaya (RAB), kurva-S, serta jadwal proyek.','Mendukung penyusunan laporan pelaksanaan kontrak tambah-kurang (LPK) dan laporan berkala.'],
+ '#experience .timeline-item:nth-child(3) li':['Melakukan pengukuran lapangan, perhitungan volume pekerjaan (data pendukung), dan pemantauan renovasi.','Menyusun dan meninjau Rencana Anggaran Biaya (RAB), kurva-S, serta jadwal proyek.','Mendukung penyusunan laporan perubahan kontrak dan laporan berkala.'],
  '#experience .timeline-item:nth-child(4) h3':['Juru Gambar AutoCAD Lepas — Proyek ILS'],
  '#experience .timeline-item:nth-child(4) .org':['Bandara Internasional Soekarno-Hatta'],
  '#experience .timeline-item:nth-child(4) li':['Menyusun gambar AutoCAD untuk jalur kabel dari gardu teknis menuju area landasan pacu.','Mendukung penggambaran teknis tata letak jalur kabel sesuai kebutuhan proyek.'],
