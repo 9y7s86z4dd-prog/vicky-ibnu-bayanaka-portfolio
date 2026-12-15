@@ -48,3 +48,6 @@ html[data-theme="dark"] .menu-toggle{color:#e7edf5}
 .gallery-item span{display:block;padding:10px 11px;font-size:.72rem;line-height:1.4;color:#52677b;background:#fff;width:100%}
 html[data-theme="dark"] .gallery-item span{background:#1a293a;color:#c1cedb}
 @media(max-width:680px){.gallery-item img{height:150px}}
+
+.gallery-project-description{max-width:760px;margin:0 0 16px;color:#66798c;font-size:.9rem;line-height:1.7}
+html[data-theme="dark"] .gallery-project-description{color:#b7c5d4}
