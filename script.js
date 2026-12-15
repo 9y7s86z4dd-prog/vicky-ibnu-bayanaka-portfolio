@@ -242,6 +242,61 @@ Object.assign(zhText,{".education-card:nth-child(2) small":["建筑建模与信�
 Object.assign(jaText,{".education-card:nth-child(2) small":["建築モデリング・情報設計"],".visual-caption span:last-child":["現場調整<br><small>建築・インフラ</small>"],".floating-note span:last-child":["設計 · プロジェクト支援<br>安全 · 現場作業"],"#experience .timeline-item:nth-child(1) .org":["Institut Teknologi PLN · インドネシア・チレゴン"],"#experience .timeline-item:nth-child(3) .org":["PT PLN（Persero）西スマトラ配電制御部門（UP2D）"],"#experience .timeline-item:nth-child(4) .org":["スカルノ・ハッタ国際空港"],"#education .education-card:nth-child(1) small":["工学士（S.T.）· 2025年8月卒業"],"#education .education-card:nth-child(2) small":["建築モデリング・情報設計"],"footer p":["© 2026 Vicky Ibnu Bayanaka. 想いを込めて制作。"]});
 Object.assign(zhText,{".credential-list article:nth-child(1) .credential-type":["专业"],".credential-list article:nth-child(2) .credential-type":["专业"],".credential-list article:nth-child(3) .credential-type":["认证"],".credential-list article:nth-child(4) .credential-type":["语言"],".credential-list article:nth-child(5) .credential-type":["体育裁判"],".credential-list article:nth-child(6) .credential-type":["技术培训"],".credential-list article:nth-child(7) .credential-type":["课程"],".credential-list article:nth-child(8) .credential-type":["课程"],".credential-list article:nth-child(9) .credential-type":["课程"],".credential-list article:nth-child(10) .credential-type":["成就"],".credential-list article:nth-child(11) .credential-type":["培训"],".credential-list article:nth-child(12) .credential-type":["网络研讨会"],".credential-list article:nth-child(13) .credential-type":["网络研讨会"]});
 Object.assign(jaText,{".credential-list article:nth-child(1) .credential-type":["専門資格"],".credential-list article:nth-child(2) .credential-type":["専門資格"],".credential-list article:nth-child(3) .credential-type":["認定"],".credential-list article:nth-child(4) .credential-type":["語学"],".credential-list article:nth-child(5) .credential-type":["スポーツ審判"],".credential-list article:nth-child(6) .credential-type":["技術研修"],".credential-list article:nth-child(7) .credential-type":["講座"],".credential-list article:nth-child(8) .credential-type":["講座"],".credential-list article:nth-child(9) .credential-type":["講座"],".credential-list article:nth-child(10) .credential-type":["実績"],".credential-list article:nth-child(11) .credential-type":["研修"],".credential-list article:nth-child(12) .credential-type":["ウェビナー"],".credential-list article:nth-child(13) .credential-type":["ウェビナー"]});
+
+const projectSectionExtraTranslations={
+ id:{
+  '.project-card:nth-child(1) .project-type':['DESAIN BANGUNAN · NOV 2025 — MEI 2026'],
+  '.project-card:nth-child(2) .project-type':['OBSERVASI LAPANGAN · MAR — MEI 2026'],
+  '.project-card:nth-child(3) .project-type':['DUKUNGAN PROYEK · SEP 2024 — JAN 2025'],
+  '.project-card:nth-child(4) .project-type':['PENGGAMBARAN TEKNIS · OKT 2023'],
+  '.project-card:nth-child(5) .project-type':['KEWASITAN OLAHRAGA · 11 MAR 2023'],
+  '.project-card:nth-child(1) .project-tags span':['AutoCAD','SketchUp','DED'],
+  '.project-card:nth-child(2) .project-tags span':['K3','Observasi Lapangan'],
+  '.project-card:nth-child(3) .project-tags span':['RAB','Kurva-S','Pelaporan'],
+  '.project-card:nth-child(4) .project-tags span':['AutoCAD','Gambar Teknis','Infrastruktur Bandara'],
+  '.gallery-heading h3':['Dokumentasi Lapangan'],
+  '.gallery-heading p':['Pilihan foto dari kegiatan magang dan observasi lokasi.'],
+  '.gallery-project-title':['ICON PLUS · 5 FOTO','PLTS CILEGON · 4 FOTO','RENOVASI INFRASTRUKTUR & ADMINISTRASI · 6 FOTO','WASIT & HAKIM TINJU — JAKARTA BOXING OPEN (JBO) · 7 FOTO'],
+  '.gallery-project-description':['','', 'Dokumentasi kegiatan kerja magang, meliputi inspeksi lapangan, pemeriksaan panel, pengawasan pekerjaan, serta pemantauan proses renovasi infrastruktur.','Dokumentasi pengalaman sebagai perangkat pertandingan dalam kegiatan Jakarta Boxing Open, meliputi pengawasan pertandingan di atas ring dan dokumentasi kegiatan bersama ofisial.'],
+  '.gallery-item span':['Inspeksi interior gedung','Koordinasi lapangan luar ruang','Peninjauan pintu masuk gedung','Observasi eksterior gedung','Dokumentasi tim','Pengarahan dan diskusi','Kunjungan Safety Center','Fasilitas pembangkit','Dokumentasi kunjungan','Petugas di sisi ring','Ofisial dan juri','Dokumentasi ofisial','Aktivitas di ring tinju','Pengawasan pertandingan','Wasit di dalam ring','Dokumentasi pertandingan','Inspeksi lokasi','Pemeriksaan panel listrik','Pengawasan lapangan','Renovasi pasangan bata','Renovasi interior','Progres renovasi','Petugas pertandingan di sisi ring','Ofisial dan juri','Dokumentasi ofisial','Aktivitas ring tinju','Pengawasan pertandingan','Wasit mengawasi pertandingan','Wasit di dalam ring','Dokumentasi kompetisi']
+ },
+ zh:{
+  '.project-card:nth-child(1) .project-type':['建筑设计 · 2025年11月—2026年5月'],
+  '.project-card:nth-child(2) .project-type':['现场勘察 · 2026年3月—5月'],
+  '.project-card:nth-child(3) .project-type':['项目支持 · 2024年9月—2025年1月'],
+  '.project-card:nth-child(4) .project-type':['技术制图 · 2023年10月'],
+  '.project-card:nth-child(5) .project-type':['体育赛事裁判 · 2023年3月11日'],
+  '.project-card:nth-child(1) .project-tags span':['AutoCAD','SketchUp','详细工程设计'],
+  '.project-card:nth-child(2) .project-tags span':['施工安全','现场勘察'],
+  '.project-card:nth-child(3) .project-tags span':['工程预算','S曲线','报告'],
+  '.project-card:nth-child(4) .project-tags span':['AutoCAD','技术制图','机场基础设施'],
+  '.gallery-heading h3':['现场记录'],
+  '.gallery-heading p':['实习及现场勘察活动的精选照片。'],
+  '.gallery-project-title':['ICON PLUS · 5张照片','芝勒贡太阳能电站 · 4张照片','基础设施改造与项目行政 · 6张照片','拳击裁判与评审 — 雅加达拳击公开赛（JBO）· 7张照片'],
+  '.gallery-project-description':['','', '实习活动记录，包括现场检查、电气面板检查、施工监督及基础设施改造进度。','雅加达拳击公开赛执裁经历记录，包括擂台比赛监督及与赛事官员的合影。'],
+  '.gallery-item span':['建筑内部检查','户外现场协调','建筑入口检查','建筑外部观察','团队合影','现场简报与讨论','安全中心参访','发电设施','现场参访记录','擂台边执裁','赛事官员与评审','官员合影','拳击擂台活动','比赛监督','擂台执裁','比赛记录','现场检查','电气面板检查','现场施工监督','砌体翻新','室内翻新','翻新进度','擂台边执裁','赛事官员与评审','官员合影','拳击擂台活动','比赛监督','裁判监督比赛','擂台执裁','赛事记录']
+ },
+ ja:{
+  '.project-card:nth-child(1) .project-type':['建築設計 · 2025年11月〜2026年5月'],
+  '.project-card:nth-child(2) .project-type':['現場確認 · 2026年3月〜5月'],
+  '.project-card:nth-child(3) .project-type':['プロジェクト支援 · 2024年9月〜2025年1月'],
+  '.project-card:nth-child(4) .project-type':['技術製図 · 2023年10月'],
+  '.project-card:nth-child(5) .project-type':['スポーツ審判 · 2023年3月11日'],
+  '.project-card:nth-child(1) .project-tags span':['AutoCAD','SketchUp','詳細設計'],
+  '.project-card:nth-child(2) .project-tags span':['建設安全','現場確認'],
+  '.project-card:nth-child(3) .project-tags span':['工事予算','Sカーブ','報告書'],
+  '.project-card:nth-child(4) .project-tags span':['AutoCAD','技術図面','空港インフラ'],
+  '.gallery-heading h3':['現場記録'],
+  '.gallery-heading p':['インターンシップと現場確認活動の写真。'],
+  '.gallery-project-title':['ICON PLUS · 5枚','チレゴン太陽光発電所 · 4枚','インフラ改修・プロジェクト事務 · 6枚','ボクシング審判・ジャッジ — Jakarta Boxing Open（JBO）· 7枚'],
+  '.gallery-project-description':['','', 'インターンシップ活動の記録。現場点検、電気盤の確認、施工監督、インフラ改修の進捗確認を含みます。','Jakarta Boxing Openでの審判経験の記録。リング上の試合監督や大会関係者との記録写真を含みます。'],
+  '.gallery-item span':['建物内部の点検','屋外現場調整','建物入口の確認','建物外観の確認','チーム写真','説明・打ち合わせ','セーフティセンター訪問','発電施設','現場訪問記録','リングサイドの審判','大会役員とジャッジ','大会関係者との記録','ボクシングリングの様子','試合の監督','リング上での審判','大会記録','現場点検','電気盤の確認','現場監督','組積造の改修','室内改修','改修の進捗','リングサイドの審判','大会役員とジャッジ','大会関係者との記録','ボクシングリングの様子','試合の監督','試合を監督する審判','リング上での審判','大会記録']
+ }
+};
+Object.assign(idText,projectSectionExtraTranslations.id);
+Object.assign(zhText,projectSectionExtraTranslations.zh);
+Object.assign(jaText,projectSectionExtraTranslations.ja);
+
 // Keep a pristine copy of every English text node so switching works both ways.
 const originalContent=new Map();
 const translationSelectors=[...new Set([...Object.keys(idText),...Object.keys(zhText),...Object.keys(jaText)])];
@@ -260,6 +315,69 @@ function setLanguage(language){
    else {const originals=originalContent.get(selector)||[];if(originals[index]!==undefined)node.innerHTML=originals[index];}
   });
  });
+ // Explicitly translate the infrastructure renovation gallery by its own project container.
+ // This avoids relying on selector-wide array indexes shared with the other galleries.
+ const infrastructureGallery=document.querySelectorAll('#projects .gallery-project')[2];
+ if(infrastructureGallery){
+  const infrastructureLabels={
+   en:{title:'INFRASTRUCTURE RENOVATION & ADMINISTRATION · 6 PHOTOS',description:'Documentation of internship activities, including site inspections, electrical panel checks, work supervision, and monitoring of infrastructure renovation progress.'},
+   id:{title:'RENOVASI INFRASTRUKTUR & ADMINISTRASI · 6 FOTO',description:'Dokumentasi kegiatan kerja magang, meliputi inspeksi lapangan, pemeriksaan panel, pengawasan pekerjaan, serta pemantauan proses renovasi infrastruktur.'},
+   zh:{title:'基础设施改造与项目行政 · 6张照片',description:'实习活动记录，包括现场检查、电气面板检查、施工监督及基础设施改造进度。'},
+   ja:{title:'インフラ改修・プロジェクト事務 · 6枚',description:'インターンシップ活動の記録。現場点検、電気盤の確認、施工監督、インフラ改修の進捗確認を含みます。'}
+  };
+  const labels=infrastructureLabels[language]||infrastructureLabels.en;
+  const title=infrastructureGallery.querySelector('.gallery-project-title');
+  const description=infrastructureGallery.querySelector('.gallery-project-description');
+  if(title)title.textContent=labels.title;
+  if(description)description.textContent=labels.description;
+ }
+ // Explicitly translate the geopolymer thesis documentation gallery.
+ const geopolymerGallery=document.querySelector('#projects .geopolymer-gallery');
+ if(geopolymerGallery){
+  const geopolymerLabels={
+   en:{title:'GEOPOLYMER RESEARCH · 14 PHOTOS',description:'Laboratory documentation from the completed undergraduate research on fly ash-based geopolymer artificial coarse aggregate.',caption:'Aggregate compressive strength test'},
+   id:{title:'PENELITIAN GEOPOLYMER · 14 FOTO',description:'Dokumentasi laboratorium dari penelitian tugas akhir tentang agregat kasar buatan berbasis geopolymer fly ash.',caption:'Pengujian kuat tekan agregat'},
+   zh:{title:'地聚合物研究 · 14 张照片',description:'关于粉煤灰基地聚合物人造粗骨料本科毕业研究的实验室记录。',caption:'骨料抗压强度测试'},
+   ja:{title:'ジオポリマー研究 · 14枚の写真',description:'フライアッシュ系ジオポリマー人工粗骨材に関する学士課程最終研究の実験記録です。',caption:'骨材の圧縮強度試験'}
+  };
+  const labels=geopolymerLabels[language]||geopolymerLabels.en;
+  const title=geopolymerGallery.querySelector('.gallery-project-title');
+  const description=geopolymerGallery.querySelector('.gallery-project-description');
+  const caption=geopolymerGallery.querySelector('.gallery-item span');
+  if(title)title.textContent=labels.title;
+  if(description)description.textContent=labels.description;
+  if(caption)caption.textContent=labels.caption;
+ }
+ // Explicitly translate the Field documentation heading and its explanatory sentence.
+ const fieldDocumentation=document.querySelector('#projects .gallery-heading');
+ if(fieldDocumentation){
+  const fieldLabels={
+   en:{title:'Field documentation',description:'Selected photos from internship and site observation activities.'},
+   id:{title:'Dokumentasi Lapangan',description:'Kumpulan foto pilihan dari kegiatan magang dan observasi langsung di lokasi proyek.'},
+   zh:{title:'现场记录',description:'精选实习活动及项目现场勘察照片。'},
+   ja:{title:'現場記録',description:'インターンシップおよびプロジェクト現場確認活動から選んだ写真です。'}
+  };
+  const labels=fieldLabels[language]||fieldLabels.en;
+  const title=fieldDocumentation.querySelector('h3');
+  const description=fieldDocumentation.querySelector('p');
+  if(title)title.textContent=labels.title;
+  if(description)description.textContent=labels.description;
+ }
+ // Explicitly translate the Projects section heading as a stable fallback.
+ const projectSectionHeading=document.querySelector('#projects .section-heading');
+ if(projectSectionHeading){
+  const eyebrow=projectSectionHeading.querySelector('.eyebrow');
+  const heading=projectSectionHeading.querySelector('h2');
+  const projectLabels={
+   en:{eyebrow:'05 — PROJECTS & PORTFOLIO',heading:'Selected fieldwork<br><span>& project experience.</span>'},
+   id:{eyebrow:'05 — PROYEK & PORTOFOLIO',heading:'Pilihan kegiatan lapangan<br><span>& pengalaman proyek.</span>'},
+   zh:{eyebrow:'05 — 项目与作品集',heading:'精选现场工作<br><span>与项目经验。</span>'},
+   ja:{eyebrow:'05 — プロジェクト・作品',heading:'主な現場活動と<br><span>プロジェクト経験。</span>'}
+  };
+  const labels=projectLabels[language]||projectLabels.en;
+  if(eyebrow)eyebrow.textContent=labels.eyebrow;
+  if(heading)heading.innerHTML=labels.heading;
+ }
  Object.entries(idAttributes).forEach(([selector,attributes])=>{
   document.querySelectorAll(selector).forEach((node,index)=>Object.keys(attributes).forEach(attribute=>{
    if(language==='id'){const value=attributes[attribute][Math.min(index,attributes[attribute].length-1)];if(value!==undefined)node.setAttribute(attribute,value);}
@@ -284,6 +402,26 @@ languageToggle.addEventListener('click',()=>{selectedLanguage=languageOrder[(lan
 setLanguage(selectedLanguage);
 
 
+// Translate the completed undergraduate research project.
+ const thesisProject=document.querySelector('#projects .project-thesis');
+ if(thesisProject){
+  const thesisLabels={
+   en:{type:'UNDERGRADUATE RESEARCH · 2025',title:'Geopolymer-Based Artificial Coarse Aggregate',description:'Completed undergraduate final project investigating the physical and mechanical characteristics of fly ash-based geopolymer artificial coarse aggregate. Compared NaOH molarities of 8M, 10M, 12M, and 14M through specific gravity, porosity, water absorption, compressive strength, and Los Angeles abrasion tests.',finding:'Key finding: The 10M mixture provided the best overall balance, with the lowest abrasion value of 67.30% among the tested variations.',tags:['Geopolymer','Fly Ash','Material Testing','Sustainable Construction']},
+   id:{type:'PENELITIAN TUGAS AKHIR · 2025',title:'Agregat Kasar Buatan Berbasis Geopolymer',description:'Tugas akhir yang telah diselesaikan untuk mengkaji karakteristik fisik dan mekanis agregat kasar buatan berbasis geopolymer fly ash. Penelitian membandingkan molaritas NaOH 8M, 10M, 12M, dan 14M melalui pengujian berat jenis, porositas, penyerapan air, kuat tekan, dan abrasi Los Angeles.',finding:'Temuan utama: Campuran 10M memberikan keseimbangan karakteristik terbaik, dengan nilai abrasi terendah sebesar 67,30% di antara variasi yang diuji.',tags:['Geopolymer','Fly Ash','Pengujian Material','Konstruksi Berkelanjutan']},
+   zh:{type:'本科毕业研究 · 2025',title:'地聚合物基人造粗骨料',description:'已完成的本科毕业研究，探讨粉煤灰基地聚合物人造粗骨料的物理和力学特性。比较8M、10M、12M和14M氢氧化钠浓度，并进行比重、孔隙率、吸水率、抗压强度及洛杉矶磨耗试验。',finding:'主要结果：10M配比表现出最佳综合性能，在测试组中磨耗值最低，为67.30%。',tags:['地聚合物','粉煤灰','材料测试','可持续建筑']},
+   ja:{type:'学士課程最終研究 · 2025',title:'ジオポリマー系人工粗骨材',description:'フライアッシュを基材とするジオポリマー人工粗骨材の物理的・力学的特性を調査した、修了済みの学士課程最終研究です。NaOH濃度8M、10M、12M、14Mを比較し、比重、空隙率、吸水率、圧縮強度、ロサンゼルス摩耗試験を実施しました。',finding:'主な結果：10M配合が最もバランスの取れた特性を示し、試験した配合の中で最も低い摩耗値67.30%を記録しました。',tags:['ジオポリマー','フライアッシュ','材料試験','持続可能な建設']}
+  };
+  const labels=thesisLabels[language]||thesisLabels.en;
+  const type=thesisProject.querySelector('.project-type');
+  const title=thesisProject.querySelector('h3');
+  const paragraphs=thesisProject.querySelectorAll('.project-info p:not(.project-type)');
+  const tags=thesisProject.querySelectorAll('.project-tags span');
+  if(type)type.textContent=labels.type;
+  if(title)title.textContent=labels.title;
+  if(paragraphs[0])paragraphs[0].textContent=labels.description;
+  if(paragraphs[1]){const parts=labels.finding.split(':');paragraphs[1].innerHTML='<strong>'+parts[0]+':</strong> '+parts.slice(1).join(':').trim();}
+  tags.forEach((tag,index)=>{if(labels.tags[index])tag.textContent=labels.tags[index];});
+ }
 // Light / dark theme preference
 const themeToggle=document.getElementById('theme-toggle');
 const themeIcon=themeToggle?.querySelector('span');
