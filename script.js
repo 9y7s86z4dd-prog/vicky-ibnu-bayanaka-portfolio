@@ -315,6 +315,22 @@ function setLanguage(language){
    else {const originals=originalContent.get(selector)||[];if(originals[index]!==undefined)node.innerHTML=originals[index];}
   });
  });
+ // Explicitly translate the infrastructure renovation gallery by its own project container.
+ // This avoids relying on selector-wide array indexes shared with the other galleries.
+ const infrastructureGallery=document.querySelectorAll('#projects .gallery-project')[2];
+ if(infrastructureGallery){
+  const infrastructureLabels={
+   en:{title:'INFRASTRUCTURE RENOVATION & ADMINISTRATION · 6 PHOTOS',description:'Documentation of internship activities, including site inspections, electrical panel checks, work supervision, and monitoring of infrastructure renovation progress.'},
+   id:{title:'RENOVASI INFRASTRUKTUR & ADMINISTRASI · 6 FOTO',description:'Dokumentasi kegiatan kerja magang, meliputi inspeksi lapangan, pemeriksaan panel, pengawasan pekerjaan, serta pemantauan proses renovasi infrastruktur.'},
+   zh:{title:'基础设施改造与项目行政 · 6张照片',description:'实习活动记录，包括现场检查、电气面板检查、施工监督及基础设施改造进度。'},
+   ja:{title:'インフラ改修・プロジェクト事務 · 6枚',description:'インターンシップ活動の記録。現場点検、電気盤の確認、施工監督、インフラ改修の進捗確認を含みます。'}
+  };
+  const labels=infrastructureLabels[language]||infrastructureLabels.en;
+  const title=infrastructureGallery.querySelector('.gallery-project-title');
+  const description=infrastructureGallery.querySelector('.gallery-project-description');
+  if(title)title.textContent=labels.title;
+  if(description)description.textContent=labels.description;
+ }
  // Explicitly translate the Field documentation heading and its explanatory sentence.
  const fieldDocumentation=document.querySelector('#projects .gallery-heading');
  if(fieldDocumentation){
