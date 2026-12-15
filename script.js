@@ -315,6 +315,21 @@ function setLanguage(language){
    else {const originals=originalContent.get(selector)||[];if(originals[index]!==undefined)node.innerHTML=originals[index];}
   });
  });
+ // Explicitly translate the Field documentation heading and its explanatory sentence.
+ const fieldDocumentation=document.querySelector('#projects .gallery-heading');
+ if(fieldDocumentation){
+  const fieldLabels={
+   en:{title:'Field documentation',description:'Selected photos from internship and site observation activities.'},
+   id:{title:'Dokumentasi Lapangan',description:'Kumpulan foto pilihan dari kegiatan magang dan observasi langsung di lokasi proyek.'},
+   zh:{title:'现场记录',description:'精选实习活动及项目现场勘察照片。'},
+   ja:{title:'現場記録',description:'インターンシップおよびプロジェクト現場確認活動から選んだ写真です。'}
+  };
+  const labels=fieldLabels[language]||fieldLabels.en;
+  const title=fieldDocumentation.querySelector('h3');
+  const description=fieldDocumentation.querySelector('p');
+  if(title)title.textContent=labels.title;
+  if(description)description.textContent=labels.description;
+ }
  // Explicitly translate the Projects section heading as a stable fallback.
  const projectSectionHeading=document.querySelector('#projects .section-heading');
  if(projectSectionHeading){
