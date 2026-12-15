@@ -385,6 +385,26 @@ languageToggle.addEventListener('click',()=>{selectedLanguage=languageOrder[(lan
 setLanguage(selectedLanguage);
 
 
+// Translate the completed undergraduate research project.
+ const thesisProject=document.querySelector('#projects .project-thesis');
+ if(thesisProject){
+  const thesisLabels={
+   en:{type:'UNDERGRADUATE RESEARCH · 2025',title:'Geopolymer-Based Artificial Coarse Aggregate',description:'Completed undergraduate final project investigating the physical and mechanical characteristics of fly ash-based geopolymer artificial coarse aggregate. Compared NaOH molarities of 8M, 10M, 12M, and 14M through specific gravity, porosity, water absorption, compressive strength, and Los Angeles abrasion tests.',finding:'Key finding: The 10M mixture provided the best overall balance, with the lowest abrasion value of 67.30% among the tested variations.',tags:['Geopolymer','Fly Ash','Material Testing','Sustainable Construction']},
+   id:{type:'PENELITIAN TUGAS AKHIR · 2025',title:'Agregat Kasar Buatan Berbasis Geopolymer',description:'Tugas akhir yang telah diselesaikan untuk mengkaji karakteristik fisik dan mekanis agregat kasar buatan berbasis geopolymer fly ash. Penelitian membandingkan molaritas NaOH 8M, 10M, 12M, dan 14M melalui pengujian berat jenis, porositas, penyerapan air, kuat tekan, dan abrasi Los Angeles.',finding:'Temuan utama: Campuran 10M memberikan keseimbangan karakteristik terbaik, dengan nilai abrasi terendah sebesar 67,30% di antara variasi yang diuji.',tags:['Geopolymer','Fly Ash','Pengujian Material','Konstruksi Berkelanjutan']},
+   zh:{type:'本科毕业研究 · 2025',title:'地聚合物基人造粗骨料',description:'已完成的本科毕业研究，探讨粉煤灰基地聚合物人造粗骨料的物理和力学特性。比较8M、10M、12M和14M氢氧化钠浓度，并进行比重、孔隙率、吸水率、抗压强度及洛杉矶磨耗试验。',finding:'主要结果：10M配比表现出最佳综合性能，在测试组中磨耗值最低，为67.30%。',tags:['地聚合物','粉煤灰','材料测试','可持续建筑']},
+   ja:{type:'学士課程最終研究 · 2025',title:'ジオポリマー系人工粗骨材',description:'フライアッシュを基材とするジオポリマー人工粗骨材の物理的・力学的特性を調査した、修了済みの学士課程最終研究です。NaOH濃度8M、10M、12M、14Mを比較し、比重、空隙率、吸水率、圧縮強度、ロサンゼルス摩耗試験を実施しました。',finding:'主な結果：10M配合が最もバランスの取れた特性を示し、試験した配合の中で最も低い摩耗値67.30%を記録しました。',tags:['ジオポリマー','フライアッシュ','材料試験','持続可能な建設']}
+  };
+  const labels=thesisLabels[language]||thesisLabels.en;
+  const type=thesisProject.querySelector('.project-type');
+  const title=thesisProject.querySelector('h3');
+  const paragraphs=thesisProject.querySelectorAll('.project-info p:not(.project-type)');
+  const tags=thesisProject.querySelectorAll('.project-tags span');
+  if(type)type.textContent=labels.type;
+  if(title)title.textContent=labels.title;
+  if(paragraphs[0])paragraphs[0].textContent=labels.description;
+  if(paragraphs[1]){const parts=labels.finding.split(':');paragraphs[1].innerHTML='<strong>'+parts[0]+':</strong> '+parts.slice(1).join(':').trim();}
+  tags.forEach((tag,index)=>{if(labels.tags[index])tag.textContent=labels.tags[index];});
+ }
 // Light / dark theme preference
 const themeToggle=document.getElementById('theme-toggle');
 const themeIcon=themeToggle?.querySelector('span');
