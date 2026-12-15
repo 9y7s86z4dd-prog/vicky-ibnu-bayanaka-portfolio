@@ -260,6 +260,21 @@ function setLanguage(language){
    else {const originals=originalContent.get(selector)||[];if(originals[index]!==undefined)node.innerHTML=originals[index];}
   });
  });
+ // Explicitly translate the Projects section heading as a stable fallback.
+ const projectSectionHeading=document.querySelector('#projects .section-heading');
+ if(projectSectionHeading){
+  const eyebrow=projectSectionHeading.querySelector('.eyebrow');
+  const heading=projectSectionHeading.querySelector('h2');
+  const projectLabels={
+   en:{eyebrow:'05 — PROJECTS & PORTFOLIO',heading:'Selected fieldwork<br><span>& project experience.</span>'},
+   id:{eyebrow:'05 — PROYEK & PORTOFOLIO',heading:'Pilihan kegiatan lapangan<br><span>& pengalaman proyek.</span>'},
+   zh:{eyebrow:'05 — 项目与作品集',heading:'精选现场工作<br><span>与项目经验。</span>'},
+   ja:{eyebrow:'05 — プロジェクト・作品',heading:'主な現場活動と<br><span>プロジェクト経験。</span>'}
+  };
+  const labels=projectLabels[language]||projectLabels.en;
+  if(eyebrow)eyebrow.textContent=labels.eyebrow;
+  if(heading)heading.innerHTML=labels.heading;
+ }
  Object.entries(idAttributes).forEach(([selector,attributes])=>{
   document.querySelectorAll(selector).forEach((node,index)=>Object.keys(attributes).forEach(attribute=>{
    if(language==='id'){const value=attributes[attribute][Math.min(index,attributes[attribute].length-1)];if(value!==undefined)node.setAttribute(attribute,value);}
