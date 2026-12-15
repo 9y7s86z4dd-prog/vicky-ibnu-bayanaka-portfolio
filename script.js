@@ -331,6 +331,23 @@ function setLanguage(language){
   if(title)title.textContent=labels.title;
   if(description)description.textContent=labels.description;
  }
+ // Explicitly translate the geopolymer thesis documentation gallery.
+ const geopolymerGallery=document.querySelector('#projects .geopolymer-gallery');
+ if(geopolymerGallery){
+  const geopolymerLabels={
+   en:{title:'GEOPOLYMER RESEARCH · DOCUMENTATION',description:'Laboratory documentation from the completed undergraduate research on fly ash-based geopolymer artificial coarse aggregate.',caption:'Aggregate compressive strength test'},
+   id:{title:'PENELITIAN GEOPOLYMER · DOKUMENTASI',description:'Dokumentasi laboratorium dari penelitian tugas akhir tentang agregat kasar buatan berbasis geopolymer fly ash.',caption:'Pengujian kuat tekan agregat'},
+   zh:{title:'地聚合物研究 · 实验记录',description:'关于粉煤灰基地聚合物人造粗骨料本科毕业研究的实验室记录。',caption:'骨料抗压强度测试'},
+   ja:{title:'ジオポリマー研究 · 実験記録',description:'フライアッシュ系ジオポリマー人工粗骨材に関する学士課程最終研究の実験記録です。',caption:'骨材の圧縮強度試験'}
+  };
+  const labels=geopolymerLabels[language]||geopolymerLabels.en;
+  const title=geopolymerGallery.querySelector('.gallery-project-title');
+  const description=geopolymerGallery.querySelector('.gallery-project-description');
+  const caption=geopolymerGallery.querySelector('.gallery-item span');
+  if(title)title.textContent=labels.title;
+  if(description)description.textContent=labels.description;
+  if(caption)caption.textContent=labels.caption;
+ }
  // Explicitly translate the Field documentation heading and its explanatory sentence.
  const fieldDocumentation=document.querySelector('#projects .gallery-heading');
  if(fieldDocumentation){
