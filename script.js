@@ -8,8 +8,9 @@ document.getElementById('year').textContent=new Date().getFullYear();
 // Gallery lightbox
 const lightbox=document.getElementById('lightbox');
 const lightboxImage=lightbox.querySelector('img');
-document.querySelectorAll('.gallery-item').forEach(item=>item.addEventListener('click',()=>{lightboxImage.src=item.dataset.full;lightbox.classList.add('open');lightbox.setAttribute('aria-hidden','false');}));
-function closeLightbox(){lightbox.classList.remove('open');lightbox.setAttribute('aria-hidden','true');lightboxImage.src='';}
+let lastFocusedGalleryItem=null;
+document.querySelectorAll('.gallery-item').forEach(item=>item.addEventListener('click',()=>{lastFocusedGalleryItem=item;lightboxImage.src=item.dataset.full;lightbox.classList.add('open');lightbox.setAttribute('aria-hidden','false');lightbox.querySelector('.lightbox-close').focus();}));
+function closeLightbox(){lightbox.classList.remove('open');lightbox.setAttribute('aria-hidden','true');lightboxImage.src='';lastFocusedGalleryItem?.focus();}
 lightbox.querySelector('.lightbox-close').addEventListener('click',closeLightbox);
 lightbox.addEventListener('click',event=>{if(event.target===lightbox)closeLightbox();});
 document.addEventListener('keydown',event=>{if(event.key==='Escape')closeLightbox();});
@@ -146,17 +147,13 @@ Object.assign(idText,{
 });
 // Translate image alt text and accessible labels without replacing image contents.
 const idAttributes = {
- '.hero-visual img': {alt:['Ilustrasi inspeksi teknis saat renovasi gedung perkantoran']},
+ '.hero-visual img': {alt:['Foto formal Vicky Ibnu Bayanaka']},
  '.project-card:nth-child(1) img': {alt:['Renovasi gedung perkantoran yang sedang berlangsung']},
  '.project-card:nth-child(2) img': {alt:['Observasi teknis lapangan di area terbuka']},
  '.project-card:nth-child(3) img': {alt:['Rapat koordinasi proyek']},
  '.project-card:nth-child(4) img': {alt:['Penggambaran jalur kabel AutoCAD untuk proyek ILS bandara']},
- '.gallery-item:nth-child(1) img': {alt:['Inspeksi interior gedung']},
- '.gallery-item:nth-child(2) img': {alt:['Kunjungan tim ke PLTGU Cilegon']},
- '.gallery-item:nth-child(3) img': {alt:['Observasi fasilitas industri']},
- '.gallery-item:nth-child(4) img': {alt:['Foto tim magang']},
- '.gallery-item': {'aria-label':['Lihat foto inspeksi gedung','Lihat foto tim PLTS Cilegon','Lihat foto fasilitas industri','Lihat foto tim magang']},
- '.lightbox-close': {'aria-label':['Tutup gambar']},
+ '.gallery-item img': {alt:["Inspeksi interior gedung bersama tim ICON PLUS","Koordinasi lapangan luar ruangan bersama tim ICON PLUS","Peninjauan area pintu masuk gedung ICON PLUS","Observasi bagian luar gedung ICON PLUS","Dokumentasi tim selama kegiatan ICON PLUS","Pengarahan dan diskusi kunjungan PLTS Cilegon","Kunjungan ke Safety Center PLTS Cilegon","Observasi fasilitas pembangkit di Cilegon","Dokumentasi tim kunjungan PLTS Cilegon","Petugas pertandingan di sisi ring Jakarta Boxing Open","Ofisial dan juri Jakarta Boxing Open","Dokumentasi bersama ofisial acara","Aktivitas di ring tinju selama acara","Wasit mengawasi pertandingan tinju","Wasit mengamati petinju selama pertandingan","Wasit dan petinju di Jakarta Boxing Open"]},
+ '.gallery-item': {'aria-label':["Lihat foto inspeksi interior ICON PLUS","Lihat foto koordinasi luar ruang ICON PLUS","Lihat foto peninjauan pintu masuk ICON PLUS","Lihat foto eksterior gedung ICON PLUS","Lihat foto dokumentasi tim ICON PLUS","Lihat foto pengarahan PLTS Cilegon","Lihat foto Safety Center PLTS Cilegon","Lihat foto fasilitas PLTS Cilegon","Lihat foto tim kunjungan PLTS Cilegon","Lihat foto petugas ring JBO","Lihat foto ofisial dan juri JBO","Lihat foto dokumentasi ofisial JBO","Lihat foto aktivitas ring JBO","Lihat foto pengawasan pertandingan JBO","Lihat foto wasit di ring JBO","Lihat foto pertandingan JBO"]},
  '#lightbox img': {alt:['Dokumentasi proyek yang diperbesar']}
 };
 const originalAttributes = new Map();
