@@ -242,6 +242,61 @@ Object.assign(zhText,{".education-card:nth-child(2) small":["建筑建模与信�
 Object.assign(jaText,{".education-card:nth-child(2) small":["建築モデリング・情報設計"],".visual-caption span:last-child":["現場調整<br><small>建築・インフラ</small>"],".floating-note span:last-child":["設計 · プロジェクト支援<br>安全 · 現場作業"],"#experience .timeline-item:nth-child(1) .org":["Institut Teknologi PLN · インドネシア・チレゴン"],"#experience .timeline-item:nth-child(3) .org":["PT PLN（Persero）西スマトラ配電制御部門（UP2D）"],"#experience .timeline-item:nth-child(4) .org":["スカルノ・ハッタ国際空港"],"#education .education-card:nth-child(1) small":["工学士（S.T.）· 2025年8月卒業"],"#education .education-card:nth-child(2) small":["建築モデリング・情報設計"],"footer p":["© 2026 Vicky Ibnu Bayanaka. 想いを込めて制作。"]});
 Object.assign(zhText,{".credential-list article:nth-child(1) .credential-type":["专业"],".credential-list article:nth-child(2) .credential-type":["专业"],".credential-list article:nth-child(3) .credential-type":["认证"],".credential-list article:nth-child(4) .credential-type":["语言"],".credential-list article:nth-child(5) .credential-type":["体育裁判"],".credential-list article:nth-child(6) .credential-type":["技术培训"],".credential-list article:nth-child(7) .credential-type":["课程"],".credential-list article:nth-child(8) .credential-type":["课程"],".credential-list article:nth-child(9) .credential-type":["课程"],".credential-list article:nth-child(10) .credential-type":["成就"],".credential-list article:nth-child(11) .credential-type":["培训"],".credential-list article:nth-child(12) .credential-type":["网络研讨会"],".credential-list article:nth-child(13) .credential-type":["网络研讨会"]});
 Object.assign(jaText,{".credential-list article:nth-child(1) .credential-type":["専門資格"],".credential-list article:nth-child(2) .credential-type":["専門資格"],".credential-list article:nth-child(3) .credential-type":["認定"],".credential-list article:nth-child(4) .credential-type":["語学"],".credential-list article:nth-child(5) .credential-type":["スポーツ審判"],".credential-list article:nth-child(6) .credential-type":["技術研修"],".credential-list article:nth-child(7) .credential-type":["講座"],".credential-list article:nth-child(8) .credential-type":["講座"],".credential-list article:nth-child(9) .credential-type":["講座"],".credential-list article:nth-child(10) .credential-type":["実績"],".credential-list article:nth-child(11) .credential-type":["研修"],".credential-list article:nth-child(12) .credential-type":["ウェビナー"],".credential-list article:nth-child(13) .credential-type":["ウェビナー"]});
+
+const projectSectionExtraTranslations={
+ id:{
+  '.project-card:nth-child(1) .project-type':['DESAIN BANGUNAN · NOV 2025 — MEI 2026'],
+  '.project-card:nth-child(2) .project-type':['OBSERVASI LAPANGAN · MAR — MEI 2026'],
+  '.project-card:nth-child(3) .project-type':['DUKUNGAN PROYEK · SEP 2024 — JAN 2025'],
+  '.project-card:nth-child(4) .project-type':['PENGGAMBARAN TEKNIS · OKT 2023'],
+  '.project-card:nth-child(5) .project-type':['KEWASITAN OLAHRAGA · 11 MAR 2023'],
+  '.project-card:nth-child(1) .project-tags span':['AutoCAD','SketchUp','DED'],
+  '.project-card:nth-child(2) .project-tags span':['K3','Observasi Lapangan'],
+  '.project-card:nth-child(3) .project-tags span':['RAB','Kurva-S','Pelaporan'],
+  '.project-card:nth-child(4) .project-tags span':['AutoCAD','Gambar Teknis','Infrastruktur Bandara'],
+  '.gallery-heading h3':['Dokumentasi Lapangan'],
+  '.gallery-heading p':['Pilihan foto dari kegiatan magang dan observasi lokasi.'],
+  '.gallery-project-title':['ICON PLUS · 5 FOTO','PLTS CILEGON · 4 FOTO','RENOVASI INFRASTRUKTUR & ADMINISTRASI · 6 FOTO','WASIT & HAKIM TINJU — JAKARTA BOXING OPEN (JBO) · 7 FOTO'],
+  '.gallery-project-description':['','', 'Dokumentasi kegiatan kerja magang, meliputi inspeksi lapangan, pemeriksaan panel, pengawasan pekerjaan, serta pemantauan proses renovasi infrastruktur.','Dokumentasi pengalaman sebagai perangkat pertandingan dalam kegiatan Jakarta Boxing Open, meliputi pengawasan pertandingan di atas ring dan dokumentasi kegiatan bersama ofisial.'],
+  '.gallery-item span':['Inspeksi interior gedung','Koordinasi lapangan luar ruang','Peninjauan pintu masuk gedung','Observasi eksterior gedung','Dokumentasi tim','Pengarahan dan diskusi','Kunjungan Safety Center','Fasilitas pembangkit','Dokumentasi kunjungan','Petugas di sisi ring','Ofisial dan juri','Dokumentasi ofisial','Aktivitas di ring tinju','Pengawasan pertandingan','Wasit di dalam ring','Dokumentasi pertandingan','Inspeksi lokasi','Pemeriksaan panel listrik','Pengawasan lapangan','Renovasi pasangan bata','Renovasi interior','Progres renovasi','Petugas pertandingan di sisi ring','Ofisial dan juri','Dokumentasi ofisial','Aktivitas ring tinju','Pengawasan pertandingan','Wasit mengawasi pertandingan','Wasit di dalam ring','Dokumentasi kompetisi']
+ },
+ zh:{
+  '.project-card:nth-child(1) .project-type':['建筑设计 · 2025年11月—2026年5月'],
+  '.project-card:nth-child(2) .project-type':['现场勘察 · 2026年3月—5月'],
+  '.project-card:nth-child(3) .project-type':['项目支持 · 2024年9月—2025年1月'],
+  '.project-card:nth-child(4) .project-type':['技术制图 · 2023年10月'],
+  '.project-card:nth-child(5) .project-type':['体育赛事裁判 · 2023年3月11日'],
+  '.project-card:nth-child(1) .project-tags span':['AutoCAD','SketchUp','详细工程设计'],
+  '.project-card:nth-child(2) .project-tags span':['施工安全','现场勘察'],
+  '.project-card:nth-child(3) .project-tags span':['工程预算','S曲线','报告'],
+  '.project-card:nth-child(4) .project-tags span':['AutoCAD','技术制图','机场基础设施'],
+  '.gallery-heading h3':['现场记录'],
+  '.gallery-heading p':['实习及现场勘察活动的精选照片。'],
+  '.gallery-project-title':['ICON PLUS · 5张照片','芝勒贡太阳能电站 · 4张照片','基础设施改造与项目行政 · 6张照片','拳击裁判与评审 — 雅加达拳击公开赛（JBO）· 7张照片'],
+  '.gallery-project-description':['','', '实习活动记录，包括现场检查、电气面板检查、施工监督及基础设施改造进度。','雅加达拳击公开赛执裁经历记录，包括擂台比赛监督及与赛事官员的合影。'],
+  '.gallery-item span':['建筑内部检查','户外现场协调','建筑入口检查','建筑外部观察','团队合影','现场简报与讨论','安全中心参访','发电设施','现场参访记录','擂台边执裁','赛事官员与评审','官员合影','拳击擂台活动','比赛监督','擂台执裁','比赛记录','现场检查','电气面板检查','现场施工监督','砌体翻新','室内翻新','翻新进度','擂台边执裁','赛事官员与评审','官员合影','拳击擂台活动','比赛监督','裁判监督比赛','擂台执裁','赛事记录']
+ },
+ ja:{
+  '.project-card:nth-child(1) .project-type':['建築設計 · 2025年11月〜2026年5月'],
+  '.project-card:nth-child(2) .project-type':['現場確認 · 2026年3月〜5月'],
+  '.project-card:nth-child(3) .project-type':['プロジェクト支援 · 2024年9月〜2025年1月'],
+  '.project-card:nth-child(4) .project-type':['技術製図 · 2023年10月'],
+  '.project-card:nth-child(5) .project-type':['スポーツ審判 · 2023年3月11日'],
+  '.project-card:nth-child(1) .project-tags span':['AutoCAD','SketchUp','詳細設計'],
+  '.project-card:nth-child(2) .project-tags span':['建設安全','現場確認'],
+  '.project-card:nth-child(3) .project-tags span':['工事予算','Sカーブ','報告書'],
+  '.project-card:nth-child(4) .project-tags span':['AutoCAD','技術図面','空港インフラ'],
+  '.gallery-heading h3':['現場記録'],
+  '.gallery-heading p':['インターンシップと現場確認活動の写真。'],
+  '.gallery-project-title':['ICON PLUS · 5枚','チレゴン太陽光発電所 · 4枚','インフラ改修・プロジェクト事務 · 6枚','ボクシング審判・ジャッジ — Jakarta Boxing Open（JBO）· 7枚'],
+  '.gallery-project-description':['','', 'インターンシップ活動の記録。現場点検、電気盤の確認、施工監督、インフラ改修の進捗確認を含みます。','Jakarta Boxing Openでの審判経験の記録。リング上の試合監督や大会関係者との記録写真を含みます。'],
+  '.gallery-item span':['建物内部の点検','屋外現場調整','建物入口の確認','建物外観の確認','チーム写真','説明・打ち合わせ','セーフティセンター訪問','発電施設','現場訪問記録','リングサイドの審判','大会役員とジャッジ','大会関係者との記録','ボクシングリングの様子','試合の監督','リング上での審判','大会記録','現場点検','電気盤の確認','現場監督','組積造の改修','室内改修','改修の進捗','リングサイドの審判','大会役員とジャッジ','大会関係者との記録','ボクシングリングの様子','試合の監督','試合を監督する審判','リング上での審判','大会記録']
+ }
+};
+Object.assign(idText,projectSectionExtraTranslations.id);
+Object.assign(zhText,projectSectionExtraTranslations.zh);
+Object.assign(jaText,projectSectionExtraTranslations.ja);
+
 // Keep a pristine copy of every English text node so switching works both ways.
 const originalContent=new Map();
 const translationSelectors=[...new Set([...Object.keys(idText),...Object.keys(zhText),...Object.keys(jaText)])];
