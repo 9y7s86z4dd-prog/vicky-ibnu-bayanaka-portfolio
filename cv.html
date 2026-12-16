@@ -8,12 +8,20 @@
 <title>CV Vicky Ibnu Bayanaka, S.T.</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f5f7;color:#202833;font:10pt/1.45 Arial,Helvetica,sans-serif}.sheet{max-width:850px;margin:28px auto;background:#fff;padding:38px 48px;box-shadow:0 4px 24px #17253614;text-align:justify}.sheet header{text-align:center}.sheet h2{text-align:left}.sheet .entry-title,.sheet .org{text-align:left}.sheet li{text-align:justify}.top-actions{max-width:850px;margin:18px auto 0;display:flex;justify-content:flex-end;gap:10px}.top-actions a,.top-actions button{font:600 13px Arial,sans-serif;border:1px solid #244f76;border-radius:4px;padding:10px 14px;background:#244f76;color:#fff;text-decoration:none;cursor:pointer}.top-actions a.secondary{background:#fff;color:#244f76}header{text-align:center;margin-bottom:18px}h1{font-size:20pt;line-height:1.15;margin:0 0 3px}header .role{font-weight:bold;font-size:10pt;margin:0 0 4px}header .contact{font-size:8.5pt;margin:0}section{margin:13px 0 0}h2{font-size:10.5pt;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid #7a8794;padding-bottom:3px;margin:0 0 6px}p{margin:0 0 5px}.entry{margin:0 0 8px}.entry-title{font-weight:bold;margin-bottom:1px}.org{font-style:italic;margin-bottom:2px}.entry ul{margin:3px 0 0 17px;padding:0}.entry li{margin:0 0 2px}.compact p{margin-bottom:3px}.credentials .entry{margin-bottom:5px}.credentials .entry-title{display:inline}.muted{color:#384657}
+
+html[data-theme="dark"] body{background:#111b28;color:#e7edf5}
+html[data-theme="dark"] .sheet{background:#192637;color:#e7edf5;box-shadow:0 4px 24px #0005}
+html[data-theme="dark"] .muted{color:#b7c5d4}
+html[data-theme="dark"] h2{border-color:#61758b}
+html[data-theme="dark"] .top-actions a.secondary,
+html[data-theme="dark"] .top-actions .theme-control{background:#192637;color:#e7edf5;border-color:#61758b}
+.theme-control{min-width:120px}
 @media print{@page{size:A4;margin:14mm 15mm}body{background:#fff;font-size:9pt}.sheet{max-width:none;margin:0;padding:0;box-shadow:none;text-align:justify}.top-actions{display:none}h1{font-size:17pt}section{margin-top:10px}h2{font-size:9.5pt}.entry{break-inside:avoid;margin-bottom:6px}a{color:inherit;text-decoration:none}}
 @media(max-width:600px){.sheet{margin:0;padding:24px 20px;box-shadow:none}.top-actions{padding:12px 20px;margin:0;justify-content:flex-start}header .contact{overflow-wrap:anywhere}}
 </style>
 </head>
 <body>
-<div class="top-actions"><a class="secondary" href="index.html">Back to portfolio</a><button type="button" onclick="window.print()">Print / Save as PDF</button></div>
+<div class="top-actions"><a class="secondary" href="index.html">Back to portfolio</a><button class="theme-control secondary" id="theme-toggle" type="button" aria-pressed="false">☾ Tema gelap</button><button type="button" onclick="window.print()">Print / Save as PDF</button></div>
 <main class="sheet">
 <header>
 <h1>VICKY IBNU BAYANAKA, S.T.</h1>
@@ -48,6 +56,22 @@
 <div class="entry"><p><strong>Penerima Beasiswa Prestasi PLN Angkatan 2022</strong> — Institut Teknologi PLN / PT PLN (Persero) · Tahun Akademik 2024/2025</p></div>
 </section>
 </main>
-<script>if(location.hash==="#print"){window.addEventListener("load",()=>window.print());}</script>
+<script>
+(function(){
+ const button=document.getElementById('theme-toggle');
+ let theme='light';
+ try{theme=localStorage.getItem('portfolio-theme')||'light';}catch(error){}
+ function applyTheme(value){
+  document.documentElement.dataset.theme=value;
+  const dark=value==='dark';
+  button.textContent=dark?'☀ Tema terang':'☾ Tema gelap';
+  button.setAttribute('aria-pressed',String(dark));
+  try{localStorage.setItem('portfolio-theme',value);}catch(error){}
+ }
+ applyTheme(theme);
+ button.addEventListener('click',()=>applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
+})();
+if(location.hash==="#print"){window.addEventListener("load",()=>window.print());}
+</script>
 </body>
 </html>
