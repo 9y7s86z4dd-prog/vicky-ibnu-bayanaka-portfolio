@@ -156,6 +156,8 @@ const idAttributes = {
  '.gallery-item': {'aria-label':["Lihat foto inspeksi interior ICON PLUS","Lihat foto koordinasi luar ruang ICON PLUS","Lihat foto peninjauan pintu masuk ICON PLUS","Lihat foto eksterior gedung ICON PLUS","Lihat foto dokumentasi tim ICON PLUS","Lihat foto pengarahan PLTS Cilegon","Lihat foto Safety Center PLTS Cilegon","Lihat foto fasilitas PLTS Cilegon","Lihat foto tim kunjungan PLTS Cilegon","Lihat foto petugas ring JBO","Lihat foto ofisial dan juri JBO","Lihat foto dokumentasi ofisial JBO","Lihat foto aktivitas ring JBO","Lihat foto pengawasan pertandingan JBO","Lihat foto wasit di ring JBO","Lihat foto pertandingan JBO"]},
  '#lightbox img': {alt:['Dokumentasi proyek yang diperbesar']}
 };
+idAttributes['.project-card:nth-child(5) img']={alt:['Pengujian kuat tekan sampel agregat kasar buatan berbasis geopolimer']};
+idAttributes['.project-card:nth-child(6) img']={alt:['Wasit tinju bertugas selama Jakarta Boxing Open 2023']};
 const originalAttributes = new Map();
 Object.entries(idAttributes).forEach(([selector, attributes]) => {
  const nodes=Array.from(document.querySelectorAll(selector));
@@ -258,7 +260,7 @@ const projectSectionExtraTranslations={
   '.gallery-heading p':['Pilihan foto dari kegiatan magang dan observasi lokasi.'],
   '.gallery-project-title':['ICON PLUS · 5 FOTO','PLTS CILEGON · 4 FOTO','RENOVASI INFRASTRUKTUR & ADMINISTRASI · 6 FOTO','WASIT & HAKIM TINJU — JAKARTA BOXING OPEN (JBO) · 7 FOTO'],
   '.gallery-project-description':['','', 'Dokumentasi kegiatan kerja magang, meliputi inspeksi lapangan, pemeriksaan panel, pengawasan pekerjaan, serta pemantauan proses renovasi infrastruktur.','Dokumentasi pengalaman sebagai perangkat pertandingan dalam kegiatan Jakarta Boxing Open, meliputi pengawasan pertandingan di atas ring dan dokumentasi kegiatan bersama ofisial.'],
-  '.gallery-item span':['Inspeksi interior gedung','Koordinasi lapangan luar ruang','Peninjauan pintu masuk gedung','Observasi eksterior gedung','Dokumentasi tim','Pengarahan dan diskusi','Kunjungan Safety Center','Fasilitas pembangkit','Dokumentasi kunjungan','Petugas di sisi ring','Ofisial dan juri','Dokumentasi ofisial','Aktivitas di ring tinju','Pengawasan pertandingan','Wasit di dalam ring','Dokumentasi pertandingan','Inspeksi lokasi','Pemeriksaan panel listrik','Pengawasan lapangan','Renovasi pasangan bata','Renovasi interior','Progres renovasi','Petugas pertandingan di sisi ring','Ofisial dan juri','Dokumentasi ofisial','Aktivitas ring tinju','Pengawasan pertandingan','Wasit mengawasi pertandingan','Wasit di dalam ring','Dokumentasi kompetisi']
+  '.gallery-item span':['Inspeksi interior gedung','Koordinasi lapangan luar ruang','Peninjauan pintu masuk gedung','Observasi eksterior gedung','Dokumentasi tim','Pengarahan dan diskusi','Kunjungan Pusat Keselamatan','Fasilitas pembangkit','Dokumentasi kunjungan','Petugas di sisi ring','Ofisial dan juri','Dokumentasi ofisial','Aktivitas di ring tinju','Pengawasan pertandingan','Wasit di dalam ring','Dokumentasi pertandingan','Inspeksi lokasi','Pemeriksaan panel listrik','Pengawasan lapangan','Renovasi pasangan bata','Renovasi interior','Progres renovasi','Petugas pertandingan di sisi ring','Ofisial dan juri','Dokumentasi ofisial','Aktivitas ring tinju','Pengawasan pertandingan','Wasit mengawasi pertandingan','Wasit di dalam ring','Dokumentasi kompetisi']
  },
  zh:{
   '.project-card:nth-child(1) .project-type':['建筑设计 · 2025年11月—2026年5月'],
@@ -299,7 +301,7 @@ Object.assign(jaText,projectSectionExtraTranslations.ja);
 
 
 Object.assign(idText,{
- '#cv .eyebrow':['07 — CURRICULUM VITAE'],
+ '#cv .eyebrow':['07 — DAFTAR RIWAYAT HIDUP'],
  '#cv .section-heading h2':['Profil profesional<br><span>dalam sekejap.</span>'],
  '#cv .cv-card > p:first-child':['CV utama yang ramah ATS ini mencakup pengalaman profesional, pendidikan, keterampilan teknis, penelitian akademik, sertifikasi, pelatihan, dan pencapaian.'],
  '#cv .cv-actions .button':['Lihat CV <span>↗</span>'],
