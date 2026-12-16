@@ -472,6 +472,14 @@ function setLanguage(language){
    else {const original=originalAttributes.get(selector)?.[index]?.[attribute];if(original===null||original===undefined)node.removeAttribute(attribute);else node.setAttribute(attribute,original);}
   }));
  });
+ const projectImageAlt={
+  en:['Compressive strength test of the geopolymer artificial coarse aggregate sample','Boxing referee officiating during Jakarta Boxing Open 2023'],
+  id:['Pengujian kuat tekan sampel agregat kasar buatan berbasis geopolimer','Wasit tinju bertugas selama Jakarta Boxing Open 2023'],
+  zh:['地聚合物人造粗骨料样品抗压强度测试','在2023年雅加达拳击公开赛执裁的拳击裁判'],
+  ja:['ジオポリマー人工粗骨材試料の圧縮強度試験','2023年Jakarta Boxing Openで審判を務める様子']
+ };
+ document.querySelector('.project-card:nth-child(5) img')?.setAttribute('alt',projectImageAlt[language][0]);
+ document.querySelector('.project-card:nth-child(6) img')?.setAttribute('alt',projectImageAlt[language][1]);
  document.documentElement.lang=language==='zh'?'zh-CN':language;
  const titles={en:originalTitle,id:'Vicky Ibnu Bayanaka, S.T. | Teknik Sipil',zh:'Vicky Ibnu Bayanaka, S.T. | 土木工程',ja:'Vicky Ibnu Bayanaka, S.T. | 土木工学'};
  const descriptions={en:originalDescription,id:'Portofolio profesional Vicky Ibnu Bayanaka, lulusan Teknik Sipil dengan pengalaman desain bangunan, administrasi proyek, observasi lapangan, dan keselamatan konstruksi.',zh:'Vicky Ibnu Bayanaka的专业作品集，土木工程毕业生，具备建筑设计、项目行政、现场勘察及施工安全经验。',ja:'Vicky Ibnu Bayanakaのポートフォリオ。建築設計、プロジェクト事務、現場確認、建設安全の経験を持つ土木工学科卒業生。'};
