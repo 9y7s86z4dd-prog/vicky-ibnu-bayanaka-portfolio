@@ -61,3 +61,28 @@ html[data-theme="dark"] .cv-card{background:#1d3349;border-color:#40556a}html[da
 
 /* CV page: justified body copy with left-aligned headings and entry titles. */
 .cv-section .cv-card p:first-child{text-align:justify}
+
+
+/* Consistent theme coverage for all portfolio surfaces and text. */
+html[data-theme="dark"] .section-heading h2,
+html[data-theme="dark"] .timeline h3,
+html[data-theme="dark"] .education-card h3,
+html[data-theme="dark"] .project-info h3,
+html[data-theme="dark"] .credential-list h3,
+html[data-theme="dark"] .gallery-project-title,
+html[data-theme="dark"] .cv-card,
+html[data-theme="dark"] .about-copy .large-copy{color:var(--ink)}
+html[data-theme="dark"] .timeline-date,
+html[data-theme="dark"] .timeline ul,
+html[data-theme="dark"] .education-card small,
+html[data-theme="dark"] .project-info p,
+html[data-theme="dark"] .credential-list p,
+html[data-theme="dark"] .gallery-project-description{color:#b7c5d4}
+html[data-theme="dark"] .education-card,
+html[data-theme="dark"] .project-card,
+html[data-theme="dark"] .cv-card{background:var(--soft);border-color:var(--line)}
+html[data-theme="dark"] .gallery-item span{background:var(--soft);color:#d4deea}
+html[data-theme="dark"] .language-toggle,
+html[data-theme="dark"] .theme-toggle{background:var(--soft);color:var(--ink);border-color:var(--line)}
+html[data-theme="dark"] .button.primary{background:#3979b4;color:#fff}
+html[data-theme="dark"] .text-link{color:#c5dcf1}
