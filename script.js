@@ -297,6 +297,32 @@ Object.assign(idText,projectSectionExtraTranslations.id);
 Object.assign(zhText,projectSectionExtraTranslations.zh);
 Object.assign(jaText,projectSectionExtraTranslations.ja);
 
+
+Object.assign(idText,{
+ '#cv .eyebrow':['07 — CURRICULUM VITAE'],
+ '#cv .section-heading h2':['Profil profesional<br><span>dalam sekejap.</span>'],
+ '#cv .cv-card > p:first-child':['CV utama yang ramah ATS ini mencakup pengalaman profesional, pendidikan, keterampilan teknis, penelitian akademik, sertifikasi, pelatihan, dan pencapaian.'],
+ '#cv .cv-actions .button':['Lihat CV <span>↗</span>'],
+ '#cv .cv-actions .text-link':['Cetak / Simpan sebagai PDF <span>→</span>'],
+ '#cv .cv-note':['Diperbarui Desember 2026 · Padang, Sumatera Barat']
+});
+Object.assign(zhText,{
+ '#cv .eyebrow':['07 — 个人简历'],
+ '#cv .section-heading h2':['一览我的<br><span>职业简介。</span>'],
+ '#cv .cv-card > p:first-child':['这份适合ATS系统的主要简历涵盖职业经历、教育背景、技术技能、学术研究、证书、培训及成就。'],
+ '#cv .cv-actions .button':['查看简历 <span>↗</span>'],
+ '#cv .cv-actions .text-link':['打印 / 保存为PDF <span>→</span>'],
+ '#cv .cv-note':['更新于2026年12月 · 印度尼西亚西苏门答腊省巴东']
+});
+Object.assign(jaText,{
+ '#cv .eyebrow':['07 — 履歴書'],
+ '#cv .section-heading h2':['ひと目でわかる<br><span>私の職務プロフィール。</span>'],
+ '#cv .cv-card > p:first-child':['ATS対応のメイン履歴書には、職務経験、学歴、技術スキル、学術研究、資格、研修、実績を掲載しています。'],
+ '#cv .cv-actions .button':['履歴書を見る <span>↗</span>'],
+ '#cv .cv-actions .text-link':['印刷 / PDFとして保存 <span>→</span>'],
+ '#cv .cv-note':['2026年12月更新 · インドネシア・西スマトラ州パダン']
+});
+
 // Keep a pristine copy of every English text node so switching works both ways.
 const originalContent=new Map();
 const translationSelectors=[...new Set([...Object.keys(idText),...Object.keys(zhText),...Object.keys(jaText)])];
