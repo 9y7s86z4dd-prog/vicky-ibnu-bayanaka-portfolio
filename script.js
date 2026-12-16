@@ -323,6 +323,32 @@ Object.assign(jaText,{
  '#cv .cv-note':['2026年12月更新 · インドネシア・西スマトラ州パダン']
 });
 
+
+Object.assign(idText,{
+ '.nav a':['Tentang','Pengalaman','Keahlian','Proyek','Sertifikasi','CV','Kontak'],
+ '.education-card:nth-child(1) p':['Institut Teknologi PLN'],
+ '.education-card:nth-child(2) p':['SMK Negeri 1 Sumatera Barat'],
+ '.gallery-project-title':['ICON PLUS · 5 FOTO','PLTS CILEGON · 4 FOTO','RENOVASI INFRASTRUKTUR & ADMINISTRASI · 6 FOTO','PENELITIAN GEOPOLIMER · 14 FOTO','WASIT & HAKIM TINJU — JAKARTA BOXING OPEN · 7 FOTO'],
+ '.gallery-project-description':['','','Dokumentasi kegiatan magang, meliputi inspeksi lapangan, pemeriksaan panel listrik, pengawasan pekerjaan, dan pemantauan renovasi infrastruktur.','Dokumentasi laboratorium dari penelitian tugas akhir tentang agregat kasar buatan berbasis geopolimer abu terbang.','Dokumentasi pengalaman sebagai perangkat pertandingan Jakarta Boxing Open.'],
+ '#contact .eyebrow':['08 — KONTAK']
+});
+Object.assign(zhText,{
+ '.nav a':['关于','经历','技能','项目','证书','简历','联系'],
+ '.education-card:nth-child(1) p':['PLN理工学院'],
+ '.education-card:nth-child(2) p':['西苏门答腊第一职业高中'],
+ '.gallery-project-title':['ICON PLUS · 5张照片','芝勒贡太阳能电站 · 4张照片','基础设施改造与项目行政 · 6张照片','地聚合物研究 · 14张照片','拳击裁判与评审 — 雅加达拳击公开赛 · 7张照片'],
+ '.gallery-project-description':['','','实习活动记录，包括现场检查、电气面板检查、施工监督及基础设施改造进度。','关于粉煤灰基地聚合物人造粗骨料本科毕业研究的实验室记录。','雅加达拳击公开赛执裁经历记录。'],
+ '#contact .eyebrow':['08 — 联系方式']
+});
+Object.assign(jaText,{
+ '.nav a':['概要','職務経験','スキル','プロジェクト','資格','履歴書','連絡先'],
+ '.education-card:nth-child(1) p':['Institut Teknologi PLN'],
+ '.education-card:nth-child(2) p':['西スマトラ州立第1職業高校'],
+ '.gallery-project-title':['ICON PLUS · 5枚','チレゴン太陽光発電所 · 4枚','インフラ改修・プロジェクト事務 · 6枚','ジオポリマー研究 · 14枚','ボクシング審判・ジャッジ — Jakarta Boxing Open · 7枚'],
+ '.gallery-project-description':['','','インターンシップ活動の記録。現場点検、電気盤の確認、施工監督、インフラ改修の進捗確認を含みます。','フライアッシュ系ジオポリマー人工粗骨材に関する学士課程最終研究の実験記録です。','Jakarta Boxing Openでの審判経験の記録です。'],
+ '#contact .eyebrow':['08 — お問い合わせ']
+});
+
 // Keep a pristine copy of every English text node so switching works both ways.
 const originalContent=new Map();
 const translationSelectors=[...new Set([...Object.keys(idText),...Object.keys(zhText),...Object.keys(jaText)])];
@@ -418,6 +444,7 @@ function setLanguage(language){
  const labels={en:'EN / ID / 中文 / 日本語',id:'ID / EN / 中文 / 日本語',zh:'中文 / EN / ID / 日本語',ja:'日本語 / EN / ID / 中文'};
  languageToggle.textContent=labels[language]||labels.en;
  languageToggle.setAttribute('aria-label','Change language: English, Indonesian, Chinese, Japanese');
+  applyThesisTranslation(language);
  try{localStorage.setItem('portfolio-language',language);}catch(error){}
 }
 const languageToggle=document.getElementById('language-toggle');
@@ -428,26 +455,27 @@ languageToggle.addEventListener('click',()=>{selectedLanguage=languageOrder[(lan
 setLanguage(selectedLanguage);
 
 
-// Translate the completed undergraduate research project.
+// Apply thesis translations whenever the selected language changes.
+function applyThesisTranslation(language){
  const thesisProject=document.querySelector('#projects .project-thesis');
- if(thesisProject){
-  const thesisLabels={
-   en:{type:'UNDERGRADUATE RESEARCH · 2025',title:'Geopolymer-Based Artificial Coarse Aggregate',description:'Completed undergraduate final project investigating the physical and mechanical characteristics of fly ash-based geopolymer artificial coarse aggregate. Compared NaOH molarities of 8M, 10M, 12M, and 14M through specific gravity, porosity, water absorption, compressive strength, and Los Angeles abrasion tests.',finding:'Key finding: The 10M mixture provided the best overall balance, with the lowest abrasion value of 67.30% among the tested variations.',tags:['Geopolymer','Fly Ash','Material Testing','Sustainable Construction']},
-   id:{type:'PENELITIAN TUGAS AKHIR · 2025',title:'Agregat Kasar Buatan Berbasis Geopolymer',description:'Tugas akhir yang telah diselesaikan untuk mengkaji karakteristik fisik dan mekanis agregat kasar buatan berbasis geopolymer fly ash. Penelitian membandingkan molaritas NaOH 8M, 10M, 12M, dan 14M melalui pengujian berat jenis, porositas, penyerapan air, kuat tekan, dan abrasi Los Angeles.',finding:'Temuan utama: Campuran 10M memberikan keseimbangan karakteristik terbaik, dengan nilai abrasi terendah sebesar 67,30% di antara variasi yang diuji.',tags:['Geopolymer','Fly Ash','Pengujian Material','Konstruksi Berkelanjutan']},
-   zh:{type:'本科毕业研究 · 2025',title:'地聚合物基人造粗骨料',description:'已完成的本科毕业研究，探讨粉煤灰基地聚合物人造粗骨料的物理和力学特性。比较8M、10M、12M和14M氢氧化钠浓度，并进行比重、孔隙率、吸水率、抗压强度及洛杉矶磨耗试验。',finding:'主要结果：10M配比表现出最佳综合性能，在测试组中磨耗值最低，为67.30%。',tags:['地聚合物','粉煤灰','材料测试','可持续建筑']},
-   ja:{type:'学士課程最終研究 · 2025',title:'ジオポリマー系人工粗骨材',description:'フライアッシュを基材とするジオポリマー人工粗骨材の物理的・力学的特性を調査した、修了済みの学士課程最終研究です。NaOH濃度8M、10M、12M、14Mを比較し、比重、空隙率、吸水率、圧縮強度、ロサンゼルス摩耗試験を実施しました。',finding:'主な結果：10M配合が最もバランスの取れた特性を示し、試験した配合の中で最も低い摩耗値67.30%を記録しました。',tags:['ジオポリマー','フライアッシュ','材料試験','持続可能な建設']}
-  };
-  const labels=thesisLabels[language]||thesisLabels.en;
-  const type=thesisProject.querySelector('.project-type');
-  const title=thesisProject.querySelector('h3');
-  const paragraphs=thesisProject.querySelectorAll('.project-info p:not(.project-type)');
-  const tags=thesisProject.querySelectorAll('.project-tags span');
-  if(type)type.textContent=labels.type;
-  if(title)title.textContent=labels.title;
-  if(paragraphs[0])paragraphs[0].textContent=labels.description;
-  if(paragraphs[1]){const parts=labels.finding.split(':');paragraphs[1].innerHTML='<strong>'+parts[0]+':</strong> '+parts.slice(1).join(':').trim();}
-  tags.forEach((tag,index)=>{if(labels.tags[index])tag.textContent=labels.tags[index];});
- }
+ if(!thesisProject)return;
+ const thesisLabels={
+  en:{type:'UNDERGRADUATE RESEARCH · 2025',title:'Geopolymer-Based Artificial Coarse Aggregate',description:'Completed undergraduate final project investigating the physical and mechanical characteristics of fly ash-based geopolymer artificial coarse aggregate. Compared NaOH molarities of 8M, 10M, 12M, and 14M through specific gravity, porosity, water absorption, compressive strength, and Los Angeles abrasion tests.',finding:'Key finding: The 10M mixture provided the best overall balance, with the lowest abrasion value of 67.30% among the tested variations.',tags:['Geopolymer','Fly Ash','Material Testing','Sustainable Construction']},
+  id:{type:'PENELITIAN TUGAS AKHIR · 2025',title:'Agregat Kasar Buatan Berbasis Geopolimer',description:'Tugas akhir yang telah diselesaikan untuk mengkaji karakteristik fisik dan mekanis agregat kasar buatan berbasis geopolimer abu terbang (fly ash). Penelitian membandingkan molaritas NaOH 8M, 10M, 12M, dan 14M melalui pengujian berat jenis, porositas, penyerapan air, kuat tekan, dan abrasi Los Angeles.',finding:'Temuan utama: Campuran 10M memberikan keseimbangan karakteristik terbaik, dengan nilai abrasi terendah sebesar 67,30% di antara variasi yang diuji.',tags:['Geopolimer','Abu Terbang','Pengujian Material','Konstruksi Berkelanjutan']},
+  zh:{type:'本科毕业研究 · 2025',title:'地聚合物基人造粗骨料',description:'已完成的本科毕业研究，探讨粉煤灰基地聚合物人造粗骨料的物理和力学特性。比较8M、10M、12M和14M氢氧化钠浓度，并进行比重、孔隙率、吸水率、抗压强度及洛杉矶磨耗试验。',finding:'主要结果：10M配比表现出最佳综合性能，在测试组中磨耗值最低，为67.30%。',tags:['地聚合物','粉煤灰','材料测试','可持续建筑']},
+  ja:{type:'学士課程最終研究 · 2025',title:'ジオポリマー系人工粗骨材',description:'フライアッシュを基材とするジオポリマー人工粗骨材の物理的・力学的特性を調査した、修了済みの学士課程最終研究です。NaOH濃度8M、10M、12M、14Mを比較し、比重、空隙率、吸水率、圧縮強度、ロサンゼルス摩耗試験を実施しました。',finding:'主な結果：10M配合が最もバランスの取れた特性を示し、試験した配合の中で最も低い摩耗値67.30%を記録しました。',tags:['ジオポリマー','フライアッシュ','材料試験','持続可能な建設']}
+ };
+ const labels=thesisLabels[language]||thesisLabels.en;
+ const type=thesisProject.querySelector('.project-type');
+ const title=thesisProject.querySelector('h3');
+ const paragraphs=thesisProject.querySelectorAll('.project-info p:not(.project-type)');
+ const tags=thesisProject.querySelectorAll('.project-tags span');
+ if(type)type.textContent=labels.type;
+ if(title)title.textContent=labels.title;
+ if(paragraphs[0])paragraphs[0].textContent=labels.description;
+ if(paragraphs[1]){const parts=labels.finding.split(':');paragraphs[1].innerHTML='<strong>'+parts[0]+':</strong> '+parts.slice(1).join(':').trim();}
+ tags.forEach((tag,index)=>{if(labels.tags[index])tag.textContent=labels.tags[index];});
+}
 // Light / dark theme preference
 const themeToggle=document.getElementById('theme-toggle');
 const themeIcon=themeToggle?.querySelector('span');
