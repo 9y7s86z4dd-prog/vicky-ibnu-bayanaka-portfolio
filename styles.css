@@ -55,3 +55,6 @@ html[data-theme="dark"] .gallery-project-description{color:#b7c5d4}
 
 /* Homepage profile portrait */
 .hero-portrait{object-position:center 18%;}
+
+.cv-section{align-items:center}.cv-card{border:1px solid var(--line);border-radius:var(--radius);padding:30px;background:var(--soft)}.cv-card>p:first-child{margin:0;color:#657487;max-width:650px}.cv-actions{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:22px}.cv-note{font-size:.75rem;color:#8290a0;margin:18px 0 0}.cv-section .button{margin:0}
+html[data-theme="dark"] .cv-card{background:#1d3349;border-color:#40556a}html[data-theme="dark"] .cv-card>p:first-child,html[data-theme="dark"] .cv-note{color:#aab8c8}
