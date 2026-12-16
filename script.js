@@ -366,6 +366,23 @@ Object.assign(jaText,{
  '.project-card:nth-child(6) .project-info p:not(.project-type)':['インドネシア・ジャカルタで開催された2023年Jakarta Boxing Openで審判とジャッジを担当。']
 });
 
+
+Object.assign(idText,{
+ '.hero-actions .text-link':['Lihat CV <span>→</span>'],
+ '.credential-list article:nth-child(2) p':['Lembaga Pengembangan Jasa Konstruksi (LPJK) · 2021'],
+ '.nav a':['Tentang','Pengalaman','Keahlian','Proyek','Sertifikasi','CV','Kontak']
+});
+Object.assign(zhText,{
+ '.hero-actions .text-link':['查看简历 <span>→</span>'],
+ '.credential-list article:nth-child(2) p':['印度尼西亚建筑服务发展局（LPJK）· 2021年'],
+ '.nav a':['关于','经历','技能','项目','证书','简历','联系']
+});
+Object.assign(jaText,{
+ '.hero-actions .text-link':['履歴書を見る <span>→</span>'],
+ '.credential-list article:nth-child(2) p':['インドネシア建設サービス開発機関（LPJK）· 2021年'],
+ '.nav a':['プロフィール','経歴','スキル','プロジェクト','資格','履歴書','連絡先']
+});
+
 // Keep a pristine copy of every English text node so switching works both ways.
 const originalContent=new Map();
 const translationSelectors=[...new Set([...Object.keys(idText),...Object.keys(zhText),...Object.keys(jaText)])];
@@ -460,7 +477,19 @@ function setLanguage(language){
  document.querySelector('meta[name="description"]').content=descriptions[language]||originalDescription;
  const labels={en:'EN / ID / 中文 / 日本語',id:'ID / EN / 中文 / 日本語',zh:'中文 / EN / ID / 日本語',ja:'日本語 / EN / ID / 中文'};
  languageToggle.textContent=labels[language]||labels.en;
- languageToggle.setAttribute('aria-label','Change language: English, Indonesian, Chinese, Japanese');
+ const languageNames={en:'Change language: English, Indonesian, Chinese, Japanese',id:'Ganti bahasa: Indonesia, Inggris, Mandarin, Jepang',zh:'切换语言：英语、印尼语、中文、日语',ja:'言語を切り替える：英語、インドネシア語、中国語、日本語'};
+  languageToggle.setAttribute('aria-label',languageNames[language]||languageNames.en);
+  const menuLabels={en:'Open navigation',id:'Buka navigasi',zh:'打开导航',ja:'ナビゲーションを開く'};
+  menuButton.setAttribute('aria-label',menuLabels[language]||menuLabels.en);
+  const themeLabels={en:['Switch to light mode','Switch to dark mode'],id:['Aktifkan mode terang','Aktifkan mode gelap'],zh:['切换到浅色模式','切换到深色模式'],ja:['ライトモードに切り替え','ダークモードに切り替え']};
+  const themeText=themeLabels[language]||themeLabels.en;
+  const isDark=document.documentElement.dataset.theme==='dark';
+  const themeToggleButton=document.getElementById('theme-toggle');
+  if(themeToggleButton){themeToggleButton.setAttribute('aria-label',isDark?themeText[0]:themeText[1]);themeToggleButton.title=isDark?themeText[0]:themeText[1];}
+  const lightboxLabels={en:['Project photo preview','Close image'],id:['Pratinjau foto proyek','Tutup gambar'],zh:['项目照片预览','关闭图片'],ja:['プロジェクト写真のプレビュー','画像を閉じる']};
+  const lightboxText=lightboxLabels[language]||lightboxLabels.en;
+  lightbox.setAttribute('aria-label',lightboxText[0]);
+  lightbox.querySelector('.lightbox-close').setAttribute('aria-label',lightboxText[1]);
   applyThesisTranslation(language);
  try{localStorage.setItem('portfolio-language',language);}catch(error){}
 }
