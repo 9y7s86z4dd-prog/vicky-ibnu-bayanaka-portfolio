@@ -95,3 +95,16 @@ body.lightbox-active{overflow:hidden}.gallery-item:focus-visible,.lightbox-close
 
 /* Long contact links should wrap without pushing the viewport wider. */
 .contact-details{min-width:0}.contact-details a,.contact-details div{overflow-wrap:anywhere;min-width:0}
+
+/* Project gallery layout: use the full section width, keep headings and photo galleries aligned. */
+#projects.content-section{grid-template-columns:minmax(0,1fr);gap:24px}
+#projects .section-heading{max-width:850px;margin-bottom:10px}
+#projects .section-heading h2{max-width:850px}
+#projects .project-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+#projects .project-card{min-width:0}
+#projects .project-card:not(.project-wide){display:flex;flex-direction:column}
+#projects .project-card:not(.project-wide) .project-info{flex:1}
+#projects .gallery-heading{margin:28px 0 0}
+#projects .gallery-project{margin-top:4px;min-width:0}
+@media(min-width:1051px){#projects .project-grid{grid-template-columns:repeat(3,minmax(0,1fr))}#projects .project-thesis{grid-column:span 2}#projects .project-card:not(.project-wide) .project-image img{height:230px}}
+@media(max-width:680px){#projects .project-grid{grid-template-columns:minmax(0,1fr)}#projects .section-heading{margin-bottom:0}#projects .gallery-project{margin-top:0}}
