@@ -108,3 +108,6 @@ body.lightbox-active{overflow:hidden}.gallery-item:focus-visible,.lightbox-close
 #projects .gallery-project{margin-top:4px;min-width:0}
 @media(min-width:1051px){#projects .project-grid{grid-template-columns:repeat(3,minmax(0,1fr))}#projects .project-thesis{grid-column:span 2}#projects .project-card:not(.project-wide) .project-image img{height:230px}}
 @media(max-width:680px){#projects .project-grid{grid-template-columns:minmax(0,1fr)}#projects .section-heading{margin-bottom:0}#projects .gallery-project{margin-top:0}}
+
+/* Mobile layout and readable touch controls */
+@media(max-width:680px){.hero h1{font-size:clamp(2.2rem,10.8vw,3.45rem);overflow-wrap:anywhere}.hero-actions{flex-wrap:wrap;gap:14px}.hero-visual,.hero-copy,.section-heading,.project-card,.contact-section>*{min-width:0}.contact-section a,.contact-section p,.credential-list h3{overflow-wrap:anywhere}.site-header .menu-toggle{min-width:44px;min-height:44px}.gallery-item span{overflow-wrap:anywhere}.nav a{padding-block:6px}.project-image img{max-width:100%}.floating-note{max-width:95%}}

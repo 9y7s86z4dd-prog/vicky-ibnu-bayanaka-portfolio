@@ -148,10 +148,10 @@ Object.assign(idText,{
 // Translate image alt text and accessible labels without replacing image contents.
 const idAttributes = {
  '.hero-visual img': {alt:['Foto formal Vicky Ibnu Bayanaka']},
- '.project-card:nth-child(1) img': {alt:['Renovasi gedung perkantoran yang sedang berlangsung']},
- '.project-card:nth-child(2) img': {alt:['Observasi teknis lapangan di area terbuka']},
- '.project-card:nth-child(3) img': {alt:['Rapat koordinasi proyek']},
- '.project-card:nth-child(4) img': {alt:['Penggambaran jalur kabel AutoCAD untuk proyek ILS bandara']},
+ '.project-card:nth-child(1) img': {alt:['Inspeksi interior gedung perkantoran']},
+ '.project-card:nth-child(2) img': {alt:['Observasi fasilitas PLTGU Cilegon']},
+ '.project-card:nth-child(3) img': {alt:['Pekerjaan pasangan bata dan renovasi gedung']},
+ '.project-card:nth-child(4) img': {alt:['Ilustrasi teknik umum (bukan foto proyek ILS)']},
  '.gallery-item img': {alt:["Inspeksi interior gedung bersama tim ICON PLUS","Koordinasi lapangan luar ruangan bersama tim ICON PLUS","Peninjauan area pintu masuk gedung ICON PLUS","Observasi bagian luar gedung ICON PLUS","Dokumentasi tim selama kegiatan ICON PLUS","Pengarahan dan diskusi kunjungan PLTS Cilegon","Kunjungan ke Pusat Keselamatan PLTS Cilegon","Observasi fasilitas pembangkit di Cilegon","Dokumentasi tim kunjungan PLTS Cilegon","Petugas pertandingan di sisi ring Jakarta Boxing Open","Ofisial dan juri Jakarta Boxing Open","Dokumentasi bersama ofisial acara","Aktivitas di ring tinju selama acara","Wasit mengawasi pertandingan tinju","Wasit mengamati petinju selama pertandingan","Wasit dan petinju di Jakarta Boxing Open"]},
  '.gallery-item': {'aria-label':["Lihat foto inspeksi interior ICON PLUS","Lihat foto koordinasi luar ruang ICON PLUS","Lihat foto peninjauan pintu masuk ICON PLUS","Lihat foto eksterior gedung ICON PLUS","Lihat foto dokumentasi tim ICON PLUS","Lihat foto pengarahan PLTS Cilegon","Lihat foto Pusat Keselamatan PLTS Cilegon","Lihat foto fasilitas PLTS Cilegon","Lihat foto tim kunjungan PLTS Cilegon","Lihat foto petugas ring JBO","Lihat foto ofisial dan juri JBO","Lihat foto dokumentasi ofisial JBO","Lihat foto aktivitas ring JBO","Lihat foto pengawasan pertandingan JBO","Lihat foto wasit di ring JBO","Lihat foto pertandingan JBO"]},
  '#lightbox img': {alt:['Dokumentasi proyek yang diperbesar']}
@@ -353,17 +353,17 @@ Object.assign(jaText,{
 
 
 Object.assign(idText,{
- '.gallery-item span':['Inspeksi interior gedung','Koordinasi lapangan luar ruang','Peninjauan pintu masuk gedung','Observasi eksterior gedung','Dokumentasi tim','Pengarahan dan diskusi','Kunjungan Pusat Keselamatan','Fasilitas pembangkit','Dokumentasi kunjungan lapangan','Inspeksi lokasi','Pemeriksaan panel listrik','Pengawasan lapangan','Renovasi pasangan bata','Renovasi interior','Progres renovasi','Uji kuat tekan agregat — benda uji 1','Uji kuat tekan agregat — benda uji 2','Penghancuran agregat geopolimer secara manual','Agregat kasar buatan setelah dihancurkan','Mesin uji abrasi Los Angeles','Agregat setelah uji abrasi','Peralatan uji berat jenis','Ayakan analisis gradasi agregat','Pengeringan sampel agregat dalam oven','Pengujian menggunakan mesin pengayak','Peralatan uji waktu ikat','Sampel mortar geopolimer segar','Pengangkutan material abu terbang','Pengangkutan material abu terbang','Tugas wasit di sisi ring','Ofisial dan juri acara','Dokumentasi ofisial','Aktivitas di ring tinju','Pengawasan pertandingan','Tugas wasit di dalam ring','Dokumentasi kompetisi'],
+ '.gallery-item span':['Inspeksi interior gedung','Koordinasi lapangan luar ruang','Peninjauan pintu masuk gedung','Observasi eksterior gedung','Dokumentasi tim','Pengarahan dan diskusi','Kunjungan Pusat Keselamatan','Fasilitas pembangkit','Dokumentasi kunjungan lapangan','Inspeksi lokasi','Pemeriksaan panel listrik','Pengawasan lapangan','Renovasi pasangan bata','Renovasi interior','Progres renovasi','Uji kuat tekan — tampak 1','Uji kuat tekan — tampak 2','Penghancuran agregat geopolimer secara manual','Agregat kasar buatan setelah dihancurkan','Mesin uji abrasi Los Angeles','Sampel agregat','Timbangan laboratorium dan wadah air','Detail skala timbangan laboratorium','Pengeringan sampel agregat dalam oven','Pengujian menggunakan mesin pengayak','Peralatan uji waktu ikat','Sampel mortar geopolimer segar','Pengangkutan material abu terbang','Pengangkutan material abu terbang','Tugas wasit di sisi ring','Ofisial dan juri acara','Dokumentasi ofisial','Aktivitas di ring tinju','Pengawasan pertandingan','Tugas wasit di dalam ring','Dokumentasi kompetisi'],
  '.project-card:nth-child(6) h3':['Wasit & Hakim Tinju — Jakarta Boxing Open (JBO)'],
  '.project-card:nth-child(6) .project-info p:not(.project-type)':['Bertugas sebagai wasit dan hakim pada ajang Jakarta Boxing Open 2023 di Jakarta, Indonesia.']
 });
 Object.assign(zhText,{
- '.gallery-item span':['建筑内部检查','户外现场协调','建筑入口检查','建筑外部观察','团队合影','现场简报与讨论','安全中心参访','发电设施','现场参访记录','现场检查','电气面板检查','现场施工监督','砌体翻新','室内翻新','翻新进度','骨料抗压强度测试 — 试件1','骨料抗压强度测试 — 试件2','手工破碎地聚合物骨料','破碎后的人造粗骨料','洛杉矶磨耗试验机','磨耗试验后的骨料','比重测试设备','骨料级配分析筛','骨料样品烘干','振筛机试验','凝结时间测试设备','新拌地聚合物砂浆样品','粉煤灰材料运输','粉煤灰材料运输','擂台边执裁','赛事官员与评审','赛事官员合影','拳击擂台活动','比赛监督','擂台执裁','赛事记录'],
+ '.gallery-item span':['建筑内部检查','户外现场协调','建筑入口检查','建筑外部观察','团队合影','现场简报与讨论','安全中心参访','发电设施','现场参访记录','现场检查','电气面板检查','现场施工监督','砌体翻新','室内翻新','翻新进度','抗压试验 — 视图1','抗压试验 — 视图2','手工破碎地聚合物骨料','破碎后的人造粗骨料','洛杉矶磨耗试验机','骨料样品','实验室天平与水容器','实验室天平刻度细节','骨料样品烘干','振筛机试验','凝结时间测试设备','新拌地聚合物砂浆样品','粉煤灰材料运输','粉煤灰材料运输','擂台边执裁','赛事官员与评审','赛事官员合影','拳击擂台活动','比赛监督','擂台执裁','赛事记录'],
  '.project-card:nth-child(6) h3':['拳击裁判与评审 — 雅加达拳击公开赛（JBO）'],
  '.project-card:nth-child(6) .project-info p:not(.project-type)':['在印度尼西亚雅加达举行的2023年雅加达拳击公开赛中担任裁判与评审。']
 });
 Object.assign(jaText,{
- '.gallery-item span':['建物内部の点検','屋外現場調整','建物入口の確認','建物外観の確認','チーム写真','説明・打ち合わせ','セーフティセンター訪問','発電施設','現場訪問記録','現場点検','電気盤の確認','現場監督','組積造の改修','室内改修','改修の進捗','骨材の圧縮強度試験 — 試験体1','骨材の圧縮強度試験 — 試験体2','ジオポリマー骨材の手作業による破砕','破砕後の人工粗骨材','ロサンゼルス摩耗試験機','摩耗試験後の骨材','比重試験装置','骨材粒度分析用ふるい','骨材試料の乾燥','振とうふるい試験','凝結時間試験装置','フレッシュジオポリマーモルタル試料','フライアッシュ材料の運搬','フライアッシュ材料の運搬','リングサイドの審判','大会役員とジャッジ','大会関係者との記録','ボクシングリングの様子','試合の監督','リング上での審判','大会記録'],
+ '.gallery-item span':['建物内部の点検','屋外現場調整','建物入口の確認','建物外観の確認','チーム写真','説明・打ち合わせ','セーフティセンター訪問','発電施設','現場訪問記録','現場点検','電気盤の確認','現場監督','組積造の改修','室内改修','改修の進捗','圧縮強度試験 — 写真1','圧縮強度試験 — 写真2','ジオポリマー骨材の手作業による破砕','破砕後の人工粗骨材','ロサンゼルス摩耗試験機','骨材試料','実験室用天びんと水容器','実験室用天びんの目盛り','骨材試料の乾燥','振とうふるい試験','凝結時間試験装置','フレッシュジオポリマーモルタル試料','フライアッシュ材料の運搬','フライアッシュ材料の運搬','リングサイドの審判','大会役員とジャッジ','大会関係者との記録','ボクシングリングの様子','試合の監督','リング上での審判','大会記録'],
  '.project-card:nth-child(6) h3':['ボクシング審判・ジャッジ — Jakarta Boxing Open（JBO）'],
  '.project-card:nth-child(6) .project-info p:not(.project-type)':['インドネシア・ジャカルタで開催された2023年Jakarta Boxing Openで審判とジャッジを担当。']
 });
