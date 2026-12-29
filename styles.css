@@ -86,3 +86,5 @@ html[data-theme="dark"] .language-toggle,
 html[data-theme="dark"] .theme-toggle{background:var(--soft);color:var(--ink);border-color:var(--line)}
 html[data-theme="dark"] .button.primary{background:#3979b4;color:#fff}
 html[data-theme="dark"] .text-link{color:#c5dcf1}
+
+body.lightbox-active{overflow:hidden}.gallery-item:focus-visible,.lightbox-close:focus-visible,.menu-toggle:focus-visible,.language-toggle:focus-visible,.theme-toggle:focus-visible,a:focus-visible{outline:3px solid #408dcc;outline-offset:3px}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:0.01ms!important;transition-duration:0.01ms!important}}

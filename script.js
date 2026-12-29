@@ -9,11 +9,11 @@ document.getElementById('year').textContent=new Date().getFullYear();
 const lightbox=document.getElementById('lightbox');
 const lightboxImage=lightbox.querySelector('img');
 let lastFocusedGalleryItem=null;
-document.querySelectorAll('.gallery-item').forEach(item=>item.addEventListener('click',()=>{lastFocusedGalleryItem=item;lightboxImage.src=item.dataset.full;lightbox.classList.add('open');lightbox.setAttribute('aria-hidden','false');lightbox.querySelector('.lightbox-close').focus();}));
-function closeLightbox(){lightbox.classList.remove('open');lightbox.setAttribute('aria-hidden','true');lightboxImage.src='';lastFocusedGalleryItem?.focus();}
+document.querySelectorAll('.gallery-item').forEach(item=>item.addEventListener('click',()=>{lastFocusedGalleryItem=item;lightboxImage.src=item.dataset.full;lightboxImage.alt=item.querySelector('img').alt;document.body.classList.add('lightbox-active');lightbox.classList.add('open');lightbox.setAttribute('aria-hidden','false');lightbox.querySelector('.lightbox-close').focus();}));
+function closeLightbox(){if(!lightbox.classList.contains('open'))return;lightbox.classList.remove('open');document.body.classList.remove('lightbox-active');lastFocusedGalleryItem?.focus();lightbox.setAttribute('aria-hidden','true');lightboxImage.removeAttribute('src');}
 lightbox.querySelector('.lightbox-close').addEventListener('click',closeLightbox);
 lightbox.addEventListener('click',event=>{if(event.target===lightbox)closeLightbox();});
-document.addEventListener('keydown',event=>{if(event.key==='Escape')closeLightbox();});
+document.addEventListener('keydown',event=>{if(!lightbox.classList.contains('open')){if(event.key==='Escape'&&nav.classList.contains('open')){nav.classList.remove('open');menuButton.setAttribute('aria-expanded','false');menuButton.textContent='☰';menuButton.focus();}return;}if(event.key==='Escape'){event.preventDefault();closeLightbox();}if(event.key==='Tab'){event.preventDefault();lightbox.querySelector('.lightbox-close').focus();}});
 
 // Complete bilingual content map. English is the source language in index.html.
 const idText = {
@@ -385,6 +385,9 @@ Object.assign(jaText,{
  '.nav a':['プロフィール','経歴','スキル','プロジェクト','資格','履歴書','連絡先']
 });
 
+Object.assign(idText,{"#experience .timeline-item:nth-child(1) h3":["PLTS Cilegon — Observasi Kajian Kelayakan"],"#experience .timeline-item:nth-child(1) .org":["PLTGU Cilegon · Institut Teknologi PLN"],"#experience .timeline-item:nth-child(1) li":["Mengamati kondisi bangunan dan area outfall untuk kajian kelayakan teknis dan finansial rencana pemasangan PLTS.","Mendokumentasikan kondisi eksisting serta mempelajari infrastruktur dan praktik K3."],".project-card:nth-child(2) h3":["Kajian Kelayakan PLTS Cilegon"],".project-card:nth-child(2) .project-info p:not(.project-type)":["Mengamati fasilitas eksisting dan area outfall di PLTGU Cilegon untuk mendukung kajian kelayakan teknis dan finansial rencana pemasangan PLTS."],".credential-list article:nth-child(14) h3":["BUMN Goes to Campus — ITPLN untuk BUMN"],".credential-list article:nth-child(14) p":["Institut Teknologi PLN · 2022 · Peserta"],".credential-list article:nth-child(14) .credential-type":["Pelatihan"],".gallery-project-description":["Dokumentasi renovasi infrastruktur.","Dokumentasi penelitian geopolimer.","Dokumentasi pengalaman sebagai wasit dan hakim Jakarta Boxing Open, termasuk pengawasan pertandingan dan dokumentasi bersama ofisial."]});
+Object.assign(zhText,{"#experience .timeline-item:nth-child(1) h3":["芝勒贡光伏项目可行性研究 — 现场勘察"],"#experience .timeline-item:nth-child(1) .org":["PLTGU Cilegon · PLN理工学院"],"#experience .timeline-item:nth-child(1) li":["观察现有建筑及排水口区域，为计划建设的光伏项目提供技术与财务可行性研究支持。","记录现有状况，并了解基础设施及职业健康安全（K3）实践。"],".project-card:nth-child(2) h3":["芝勒贡光伏项目可行性研究"],".project-card:nth-child(2) .project-info p:not(.project-type)":["在PLTGU Cilegon观察现有设施及排水口区域，为计划建设的光伏项目提供技术和财务可行性研究支持。"],".credential-list article:nth-child(14) h3":["BUMN Goes to Campus — ITPLN 与国有企业"],".credential-list article:nth-child(14) p":["PLN理工学院 · 2022年 · 参与者"],".credential-list article:nth-child(14) .credential-type":["培训"],".gallery-project-description":["基础设施改造记录。","地聚合物研究记录。","雅加达拳击公开赛裁判与评审工作的记录，包括比赛监督及赛事官员合影。"]});
+Object.assign(jaText,{"#experience .timeline-item:nth-child(1) h3":["チレゴン太陽光発電計画の実現可能性調査 — 現場確認"],"#experience .timeline-item:nth-child(1) .org":["PLTGU Cilegon · Institut Teknologi PLN"],"#experience .timeline-item:nth-child(1) li":["太陽光発電設備の設置計画に関する技術・財務面の実現可能性調査のため、既存建物と放水口周辺を確認。","既存状況を記録し、インフラおよび労働安全衛生（K3）の取り組みを学習。"],".project-card:nth-child(2) h3":["チレゴン太陽光発電計画の実現可能性調査"],".project-card:nth-child(2) .project-info p:not(.project-type)":["PLTGU Cilegonの既存施設と放水口周辺を確認し、太陽光発電設備の設置計画に関する技術・財務面の実現可能性調査を支援。"],".credential-list article:nth-child(14) h3":["BUMN Goes to Campus — ITPLNと国営企業"],".credential-list article:nth-child(14) p":["Institut Teknologi PLN · 2022年 · 参加者"],".credential-list article:nth-child(14) .credential-type":["研修"],".gallery-project-description":["インフラ改修の記録。","ジオポリマー研究の記録。","Jakarta Boxing Openでの審判・ジャッジ活動の記録。試合監督と大会関係者との記録写真を含みます。"]});
 // Keep a pristine copy of every English text node so switching works both ways.
 const originalContent=new Map();
 const translationSelectors=[...new Set([...Object.keys(idText),...Object.keys(zhText),...Object.keys(jaText)])];
@@ -393,6 +396,7 @@ translationSelectors.forEach(selector=>{
  originalContent.set(selector,nodes.map(node=>node.innerHTML));
 });
 function setLanguage(language){
+ language=['en','id','zh','ja'].includes(language)?language:'en';
  const maps={en:null,id:idText,zh:zhText,ja:jaText};
  const map=maps[language]||null;
  translationSelectors.forEach(selector=>{
@@ -434,7 +438,7 @@ function setLanguage(language){
   const caption=geopolymerGallery.querySelector('.gallery-item span');
   if(title)title.textContent=labels.title;
   if(description)description.textContent=labels.description;
-  if(caption)caption.textContent=labels.caption;
+  // Keep the specimen-specific caption from the translation map.
  }
  // Explicitly translate the Field documentation heading and its explanatory sentence.
  const fieldDocumentation=document.querySelector('#projects .gallery-heading');
@@ -472,6 +476,10 @@ function setLanguage(language){
    else {const original=originalAttributes.get(selector)?.[index]?.[attribute];if(original===null||original===undefined)node.removeAttribute(attribute);else node.setAttribute(attribute,original);}
   }));
  });
+ // Use the actual translated caption for every gallery item's accessible name.
+ const viewLabel={en:'View photo: ',id:'Lihat foto: ',zh:'查看照片：',ja:'写真を表示：'}[language];
+ document.querySelectorAll('.gallery-item').forEach(item=>{const caption=item.querySelector('span').textContent;item.querySelector('img').alt=caption;item.setAttribute('aria-label',viewLabel+caption);});
+ if(lastFocusedGalleryItem&&lightbox.classList.contains('open'))lightboxImage.alt=lastFocusedGalleryItem.querySelector('img').alt;
  const projectImageAlt={
   en:['Compressive strength test of the geopolymer artificial coarse aggregate sample','Boxing referee officiating during Jakarta Boxing Open 2023'],
   id:['Pengujian kuat tekan sampel agregat kasar buatan berbasis geopolimer','Wasit tinju bertugas selama Jakarta Boxing Open 2023'],
@@ -529,7 +537,7 @@ function applyThesisTranslation(language){
  if(type)type.textContent=labels.type;
  if(title)title.textContent=labels.title;
  if(paragraphs[0])paragraphs[0].textContent=labels.description;
- if(paragraphs[1]){const parts=labels.finding.split(':');paragraphs[1].innerHTML='<strong>'+parts[0]+':</strong> '+parts.slice(1).join(':').trim();}
+ if(paragraphs[1]){const match=labels.finding.match(/^([^:：]+)[:：]\s*(.*)$/);paragraphs[1].textContent='';if(match){const strong=document.createElement('strong');strong.textContent=match[1]+(language==='zh'||language==='ja'?'：':':');paragraphs[1].append(strong,' '+match[2]);}else paragraphs[1].textContent=labels.finding;}
  tags.forEach((tag,index)=>{if(labels.tags[index])tag.textContent=labels.tags[index];});
 }
 // Light / dark theme preference
@@ -539,13 +547,12 @@ function setTheme(theme){
  const isDark=theme==='dark';
  document.documentElement.dataset.theme=theme;
  if(themeIcon)themeIcon.textContent=isDark?'☀':'☾';
- if(themeToggle)themeToggle.setAttribute('aria-label',isDark?'Switch to light mode':'Switch to dark mode');
- if(themeToggle)themeToggle.title=isDark?'Switch to light mode':'Switch to dark mode';
+ if(themeToggle){const labels={en:['Switch to light mode','Switch to dark mode'],id:['Aktifkan mode terang','Aktifkan mode gelap'],zh:['切换到浅色模式','切换到深色模式'],ja:['ライトモードに切り替え','ダークモードに切り替え']};const text=(labels[document.documentElement.lang.split('-')[0]]||labels.en)[isDark?0:1];themeToggle.setAttribute('aria-label',text);themeToggle.title=text;themeToggle.setAttribute('aria-pressed',String(isDark));}
  const themeColor=document.querySelector('meta[name="theme-color"]');
  if(themeColor)themeColor.content=isDark?'#111b28':'#f7f9fc';
  try{localStorage.setItem('portfolio-theme',theme);}catch(error){}
 }
 let selectedTheme='light';
 try{selectedTheme=localStorage.getItem('portfolio-theme')||'light';}catch(error){}
-setTheme(selectedTheme);
+setTheme(selectedTheme==='dark'?'dark':'light');
 if(themeToggle)themeToggle.addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
