@@ -92,3 +92,6 @@ body.lightbox-active{overflow:hidden}.gallery-item:focus-visible,.lightbox-close
 /* Keep the multilingual navigation usable on narrow and tablet screens. */
 @media(max-width:1050px){.site-header{height:68px;padding:0 5%;gap:8px;justify-content:flex-start}.brand{margin-right:auto;flex-shrink:0}.menu-toggle{display:block;flex-shrink:0;cursor:pointer}.language-toggle{margin:0;flex-shrink:0}.nav{display:none;position:absolute;top:68px;left:0;right:0;background:var(--paper);padding:18px 5%;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:12px;max-height:calc(100dvh - 68px);overflow-y:auto}.nav.open{display:flex}.nav-cta{text-align:center}}
 @media(max-width:380px){.site-header{padding:0 3%;gap:5px}.language-toggle{font-size:.65rem;padding:7px 8px}.theme-toggle{width:34px;height:34px}.hero h1{font-size:clamp(2.3rem,12vw,3.2rem)}.gallery{grid-template-columns:1fr}.hero-actions{flex-wrap:wrap}}
+
+/* Long contact links should wrap without pushing the viewport wider. */
+.contact-details{min-width:0}.contact-details a,.contact-details div{overflow-wrap:anywhere;min-width:0}

@@ -17,8 +17,8 @@ html[data-theme="dark"] h2{border-color:#61758b}
 html[data-theme="dark"] .top-actions a.secondary,
 html[data-theme="dark"] .top-actions .theme-control{background:#192637;color:#e7edf5;border-color:#61758b}
 .theme-control{min-width:120px;background:#fff;color:#244f76}
-@media print{html[data-theme="dark"] body,html[data-theme="dark"] .sheet{background:#fff!important;color:#202833!important;box-shadow:none!important}html[data-theme="dark"] h2{border-color:#7a8794}html[data-theme="dark"] .muted{color:#384657}@page{size:A4;margin:14mm 15mm}body{background:#fff;font-size:9pt}.sheet{max-width:none;margin:0;padding:0;box-shadow:none;text-align:justify}.top-actions{display:none}h1{font-size:17pt}section{margin-top:10px}h2{font-size:9.5pt}.entry{break-inside:avoid;margin-bottom:6px}a{color:inherit;text-decoration:none}}
-@media(max-width:600px){.sheet{margin:0;padding:24px 20px;box-shadow:none}.top-actions{padding:12px 20px;margin:0;justify-content:flex-start;flex-wrap:wrap}header .contact{overflow-wrap:anywhere}}
+@media print{html[data-theme="dark"] body,html[data-theme="dark"] .sheet{background:#fff!important;color:#202833!important;box-shadow:none!important}html[data-theme="dark"] h2{border-color:#7a8794}html[data-theme="dark"] .muted{color:#384657}@page{size:A4;margin:14mm 15mm}body{background:#fff;font-size:9pt}.sheet{max-width:none;margin:0;padding:0;box-shadow:none;text-align:justify}.top-actions{display:none}h1{font-size:17pt}section{margin-top:10px}h2{font-size:9.5pt;break-after:avoid-page;page-break-after:avoid}.entry{break-inside:avoid;page-break-inside:avoid;margin-bottom:6px}a{color:inherit;text-decoration:none}}
+@media screen and (max-width:600px){.sheet{margin:0;padding:24px 20px;box-shadow:none}.top-actions{padding:12px 20px;margin:0;justify-content:flex-start;flex-wrap:wrap}header .contact{overflow-wrap:anywhere}}
 </style>
 </head>
 <body>
@@ -72,7 +72,9 @@ html[data-theme="dark"] .top-actions .theme-control{background:#192637;color:#e7
  applyTheme(theme==="dark"?"dark":"light");
  button.addEventListener('click',()=>applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
 })();
-if(location.hash==="#print"){window.addEventListener("load",()=>window.print());}
+function printFromHash(){if(location.hash==="#print"){window.print();}}
+if(location.hash==="#print"){if(document.readyState==="complete"){printFromHash();}else{window.addEventListener("load",printFromHash,{once:true});}}
+window.addEventListener("hashchange",printFromHash);
 </script>
 </body>
 </html>
