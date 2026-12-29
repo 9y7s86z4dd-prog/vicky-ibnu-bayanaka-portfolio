@@ -88,3 +88,7 @@ html[data-theme="dark"] .button.primary{background:#3979b4;color:#fff}
 html[data-theme="dark"] .text-link{color:#c5dcf1}
 
 body.lightbox-active{overflow:hidden}.gallery-item:focus-visible,.lightbox-close:focus-visible,.menu-toggle:focus-visible,.language-toggle:focus-visible,.theme-toggle:focus-visible,a:focus-visible{outline:3px solid #408dcc;outline-offset:3px}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:0.01ms!important;transition-duration:0.01ms!important}}
+
+/* Keep the multilingual navigation usable on narrow and tablet screens. */
+@media(max-width:1050px){.site-header{height:68px;padding:0 5%;gap:8px;justify-content:flex-start}.brand{margin-right:auto;flex-shrink:0}.menu-toggle{display:block;flex-shrink:0;cursor:pointer}.language-toggle{margin:0;flex-shrink:0}.nav{display:none;position:absolute;top:68px;left:0;right:0;background:var(--paper);padding:18px 5%;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:12px;max-height:calc(100dvh - 68px);overflow-y:auto}.nav.open{display:flex}.nav-cta{text-align:center}}
+@media(max-width:380px){.site-header{padding:0 3%;gap:5px}.language-toggle{font-size:.65rem;padding:7px 8px}.theme-toggle{width:34px;height:34px}.hero h1{font-size:clamp(2.3rem,12vw,3.2rem)}.gallery{grid-template-columns:1fr}.hero-actions{flex-wrap:wrap}}
